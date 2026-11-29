@@ -30,6 +30,7 @@
   --shadow-dark: #a3b1c6;
   --radius: 20px;
   --header-h: 70px;
+  --card-bg: #e0e5ec;
 }
 
 body.dark-mode {
@@ -41,6 +42,7 @@ body.dark-mode {
   --primary-hover: #dc2626;
   --shadow-light: #2a2a2a;
   --shadow-dark: #000000;
+  --card-bg: #151515;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", Arial, sans-serif; }
@@ -63,17 +65,19 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 .cat-item { white-space: nowrap; padding: 10px 16px; background: var(--bg); border-radius: 20px; box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); color: var(--text-light); font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.3s;}
 .cat-item.active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); color: var(--primary); }
 
-/* SLIDER & 3D CARDS */
+/* Slider & Cards */
 .slider-section { margin: 20px max(16px, calc((100vw - 1240px)/2)); display: flex; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
 .slider-section::-webkit-scrollbar { display: none; }
-.home-welcome-3d { flex: 0 0 85%; max-width: 350px; scroll-snap-align: center; background: var(--bg); border-radius: 24px; padding: 35px 24px; text-align: center; box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.home-welcome-3d { flex: 0 0 85%; max-width: 350px; scroll-snap-align: center; background: var(--bg); border-radius: 24px; padding: 35px 24px; text-align: center; box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light); border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .home-welcome-3d h2 { font-size: 22px; font-weight: 900; margin: 0 0 12px; color: var(--text); }
 .home-welcome-3d p { font-size: 14px; color: var(--text-light); line-height: 1.5; margin: 0 0 24px; }
 .btn-phone-home { background: var(--primary); color: white; padding: 16px; border-radius: 16px; width: 100%; font-size: 16px; font-weight: 700; border: none; cursor: pointer; box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light); }
+.home-welcome-3d .small-text { font-size: 12px; color: var(--text-light); margin-top: 12px; }
 .admin-ad-card { flex: 0 0 85%; max-width: 350px; scroll-snap-align: center; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 24px; padding: 24px; color: white; box-shadow: 8px 8px 16px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.admin-ad-card::before { content: 'AD'; position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
 .admin-ad-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; }
 .admin-ad-card p { margin: 0; font-size: 13px; opacity: 0.9; line-height: 1.4; }
-.btn-ad { background: white; color: var(--primary); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; margin-top: 16px; cursor: pointer; width: fit-content; }
+.admin-ad-card .btn-ad { background: white; color: var(--primary); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; margin-top: 16px; cursor: pointer; width: fit-content; }
 
 /* Products */
 .wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
@@ -103,20 +107,18 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 .login-tabs button { flex: 1; padding: 12px; border-radius: 12px; border: none; background: transparent; color: var(--text-light); font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s;}
 .login-tabs button.active { background: var(--bg); color: var(--primary); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); }
 
-/* OTP Inputs (3D Style) */
+/* OTP Inputs */
 .otp-container { display: flex; gap: 8px; justify-content: center; margin: 20px 0; }
 .otp-input { width: 45px; height: 55px; border: none; border-radius: 12px; background: var(--bg); box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); text-align: center; font-size: 20px; font-weight: 900; color: var(--text); outline: none; transition: 0.3s; }
 
-/* Modals */
-.modalback { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 100; align-items: flex-end; justify-content: center; padding: 0; }
-.modalback.show { display: flex; }
-.modal { width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; background: var(--bg); border-radius: 30px 30px 0 0; padding: 24px; box-shadow: 0 -10px 40px var(--shadow-dark); animation: slideUp 0.3s; transition: background 0.3s; }
-.modalhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.modalhead h2 { font-size: 20px; font-weight: 800; margin: 0; color: var(--text); }
-.close-x-btn { background: var(--bg); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; color: var(--text); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); display: flex; align-items: center; justify-content: center; transition: 0.2s;}
-.close-x-btn:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
-.menu-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 16px; cursor: pointer; font-weight: 700; color: var(--text); background: var(--bg); width: 100%; text-align: left; font-size: 15px; margin-bottom: 12px; border: none; box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); transition: 0.2s; }
-.menu-item:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+/* MENU MODAL */
+.menu-modal .modal-content { background: transparent; padding: 0; box-shadow: none; border: none; }
+.menu-title { font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+.menu-title .close-menu { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text); }
+.menu-item-3d { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: var(--bg); border-radius: 16px; margin-bottom: 12px; font-size: 16px; font-weight: 700; color: var(--text); box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); cursor: pointer; transition: 0.2s; }
+.menu-item-3d:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); transform: translateY(2px); }
+.menu-item-3d span:first-child { font-size: 20px; }
+.menu-item-3d.logout { color: var(--primary); justify-content: flex-start; }
 
 /* BOTTOM NAV */
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg); display: flex; justify-content: space-around; align-items: center; padding: 8px 0 16px 0; z-index: 50; box-shadow: 0 -4px 12px var(--shadow-dark); transition: 0.3s;}
@@ -126,7 +128,29 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 .b-nav-item.special { width: 60px; height: 60px; border-radius: 50%; background: var(--bg); margin-top: -30px; box-shadow: 4px 4px 12px var(--shadow-dark), -4px -4px 12px var(--shadow-light); justify-content: center; align-items: center; display: flex; position: relative; }
 .b-nav-item.special .icon-inner { width: 48px; height: 48px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
 
+/* Modal */
+.modalback { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 100; align-items: flex-end; justify-content: center; padding: 0; }
+.modalback.show { display: flex; }
+.modal { width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; background: var(--bg); border-radius: 30px 30px 0 0; padding: 24px; box-shadow: 0 -10px 40px var(--shadow-dark); animation: slideUp 0.3s; transition: background 0.3s; }
+.modalhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modalhead h2 { font-size: 20px; font-weight: 800; margin: 0; color: var(--text); }
+.close-x-btn { background: var(--bg); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; color: var(--text); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); display: flex; align-items: center; justify-content: center; transition: 0.2s;}
+.close-x-btn:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* ================= VIP DELIVERY STYLES ================= */
+.delivery-app { display: none; padding: 20px; background: var(--bg); min-height: 100vh; }
+.delivery-app.active { display: block; }
+.delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
+.delivery-cat-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px 5px; cursor: pointer; background: var(--bg); border-radius: 20px; box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); transition: 0.2s;}
+.delivery-cat-card:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); transform: scale(0.95); }
+.delivery-cat-icon { font-size: 32px; margin-bottom: 8px; }
+.delivery-cat-name { font-size: 13px; font-weight: 600; text-align: center; }
+.map-area { height: 300px; margin-bottom: 20px; position: relative; overflow: hidden; background: #eef1f5; border-radius: 20px; box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+.map-grid { width: 100%; height: 100%; background-image: linear-gradient(rgba(163, 177, 198, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(163, 177, 198, 0.2) 1px, transparent 1px); background-size: 30px 30px; }
+.driver-marker { position: absolute; top: 20%; left: 20%; font-size: 35px; transition: all 3s linear; z-index: 10; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); }
+.status-box { padding: 20px; text-align: center; background: var(--bg); border-radius: 20px; box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); }
 </style>
 </head>
 <body>
@@ -149,7 +173,6 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
       <div id="phoneLoginForm" style="display:none">
         <div class="field"><input type="tel" id="loginPhone" class="neu-input" placeholder="09XXXXXXXX"></div>
         <button class="neu-btn" onclick="doPhoneLogin()" id="sendSmsBtn">Send SMS Code</button>
-        
         <div id="otpInputDiv" style="display:none; margin-top:16px;">
           <p style="font-size:12px; color:var(--text-light); margin-bottom:10px;">Enter 6-digit code</p>
           <div class="otp-container">
@@ -222,21 +245,61 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
   </div>
 </div>
 
+<!-- ================= VIP DELIVERY APP SECTION ================= -->
+<div id="vipDeliveryApp" class="delivery-app">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2 style="margin:0;">VIP Delivery</h2>
+    <button class="neu-btn" style="width:auto; padding:8px 16px; border-radius:20px;" onclick="closeDelivery()">Back</button>
+  </div>
+
+  <div id="delivery-home">
+    <h3 style="text-align: center; margin-bottom: 15px;">ምድቦችን ይምረጡ</h3>
+    <div class="delivery-grid">
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('ምግብ')"><div class="delivery-cat-icon">🍔</div><div class="delivery-cat-name">ምግብ</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('ግሮሰሪ')"><div class="delivery-cat-icon">🛒</div><div class="delivery-cat-name">ግሮሰሪ</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('ልብስ')"><div class="delivery-cat-icon">👕</div><div class="delivery-cat-name">ልብስ</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('ፋርማሲ')"><div class="delivery-cat-icon">💊</div><div class="delivery-cat-name">ፋርማሲ</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('ኤሌክትሮኒክስ')"><div class="delivery-cat-icon">📱</div><div class="delivery-cat-name">ኤሌክትሮኒክስ</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('መኪና')"><div class="delivery-cat-icon">🚗</div><div class="delivery-cat-name">መኪና</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('የቤት ዕቃ')"><div class="delivery-cat-icon">🪑</div><div class="delivery-cat-name">የቤት ዕቃ</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('ጥቅል')"><div class="delivery-cat-icon">📦</div><div class="delivery-cat-name">ጥቅል</div></div>
+      <div class="delivery-cat-card" onclick="selectDeliveryCat('አገልግሎት')"><div class="delivery-cat-icon">🔧</div><div class="delivery-cat-name">አገልግሎት</div></div>
+    </div>
+    <div id="delivery-action" style="display: none; margin-top: 20px; text-align: center;">
+      <p id="delivery-text" style="margin-bottom: 15px; font-weight: bold;"></p>
+      <button class="neu-btn" style="width:auto; padding: 15px 40px;" onclick="placeDeliveryOrder()">ደሊቨር ያዘዙ</button>
+    </div>
+  </div>
+
+  <div id="delivery-tracking" style="display: none;">
+    <h3 style="text-align: center; margin-bottom: 15px;">ትዕዛዝ በመንገድ ላይ</h3>
+    <div class="map-area">
+      <div class="map-grid"></div>
+      <div class="driver-marker" id="delivery-marker">🛵</div>
+    </div>
+    <div class="status-box">
+      <h3 id="delivery-status-text" style="color: var(--primary); margin-bottom: 10px;">ደሊቨረር ተመድቧል</h3>
+      <p style="font-size: 14px; color: var(--text-light);">እቃዎ በቅርቡ ይደርሳል።</p>
+      <button class="neu-btn" style="width:auto; margin-top: 20px; padding: 12px 25px;" onclick="finishDeliveryOrder()">ተቀብያለሁ</button>
+    </div>
+  </div>
+</div>
+
 <!-- BOTTOM NAV -->
 <div class="bottom-nav">
-  <div class="b-nav-item active" onclick="window.scrollTo(0,0); closeProfile()"><span>🏠</span>Home</div>
-  <div class="b-nav-item" onclick="openModal('sell')"><span>🏪</span>Sell</div>
-  <div class="b-nav-item special" onclick="openVideo()">
-    <div class="icon-inner">▶</div>
+  <div class="b-nav-item active" onclick="window.scrollTo(0,0); closeDelivery()"><span>🏠</span>Home</div>
+  <div class="b-nav-item" onclick="openMenu()"><span>🏪</span>Menu</div>
+  <div class="b-nav-item special" onclick="openDelivery()">
+    <div class="icon-inner">🛵</div>
   </div>
   <div class="b-nav-item" onclick="openModal('cart')"><span>🛒</span>Cart</div>
-  <div class="b-nav-item" onclick="openProfile()"><span>👤</span>Profile</div>
+  <div class="b-nav-item" onclick="openMenu()"><span>👤</span>Profile</div>
 </div>
 
 <!-- MODAL CONTAINER -->
 <div class="modalback" id="modalBack">
-  <section class="modal">
-    <div class="modalhead">
+  <section class="modal" id="mainModal">
+    <div class="modalhead" id="modalHeader">
       <h2 id="modalTitle">VIP MALL</h2>
       <button class="close-x-btn" id="closeModal">✕</button>
     </div>
@@ -262,6 +325,105 @@ function saveData() {
   localStorage.setItem('vip-users', JSON.stringify(users));
 }
 
+// ==================== VIP DELIVERY LOGIC ====================
+function openDelivery() {
+  $('mainApp').style.display = 'none';
+  $('vipDeliveryApp').classList.add('active');
+  $('delivery-home').style.display = 'block';
+  $('delivery-tracking').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+function closeDelivery() {
+  $('vipDeliveryApp').classList.remove('active');
+  $('mainApp').style.display = 'block';
+}
+
+let selectedDeliveryCat = '';
+function selectDeliveryCat(cat) {
+  selectedDeliveryCat = cat;
+  $('delivery-action').style.display = 'block';
+  $('delivery-text').innerHTML = `<span style="color: var(--primary);">${cat}</span> ዝግጁ ነው። ደሊቨር ለማዘዝ ይጫኑ።`;
+}
+
+function placeDeliveryOrder() {
+  if(!selectedDeliveryCat) return;
+  $('delivery-home').style.display = 'none';
+  $('delivery-tracking').style.display = 'block';
+  
+  const marker = $('delivery-marker');
+  const statusText = $('delivery-status-text');
+  
+  marker.style.transition = 'none';
+  marker.style.top = '20%';
+  marker.style.left = '20%';
+  
+  statusText.innerText = 'ደሊቨረር ተመድቧል ✅';
+  statusText.style.color = 'var(--primary)';
+
+  setTimeout(() => {
+    marker.style.transition = 'all 3s linear';
+    marker.style.top = '80%';
+    marker.style.left = '80%';
+    statusText.innerText = 'በመንገድ ላይ ነው... 🛵';
+    
+    setTimeout(() => {
+      statusText.innerText = 'እቃዎ ደርሷል! 📦';
+      statusText.style.color = '#27ae60'; 
+    }, 3000);
+  }, 500);
+}
+
+function finishDeliveryOrder() {
+  alert("ትዕዛዝዎ በተሳካ ሁኔታ ተጠናቅቋል! አመሰግናለሁ።");
+  $('delivery-action').style.display = 'none';
+  closeDelivery();
+}
+
+// ==================== LANGUAGE SETTINGS ====================
+let currentLang = localStorage.getItem('vip-lang') || 'am';
+const translations = {
+  am: { home: "መነሻ", menu: "ማውጫ", cart: "ጋሪ", profile: "መገለጫ", sell: "ሽያጭ", wallet: "ቦርሳ", dark: "ጨለማ ሁነታ", logout: "ውጣ" },
+  en: { home: "Home", menu: "Menu", cart: "Cart", profile: "Profile", sell: "Sell Item", wallet: "Wallet", dark: "Dark Mode", logout: "Logout" },
+  ar: { home: "الرئيسية", menu: "القائمة", cart: "عربة", profile: "الملف الشخصي", sell: "بيع", wallet: "محفظة", dark: "الوضع المظلم", logout: "تسجيل الخروج" },
+  fr: { home: "Accueil", menu: "Menu", cart: "Panier", profile: "Profil", sell: "Vendre", wallet: "Portefeuille", dark: "Mode Sombre", logout: "Déconnexion" },
+  es: { home: "Inicio", menu: "Menú", cart: "Carrito", profile: "Perfil", sell: "Vender", wallet: "Cartera", dark: "Modo Oscuro", logout: "Cerrar Sesión" }
+};
+function t(key) { return translations[currentLang][key] || translations['en'][key] || key; }
+function applyLanguage() {
+  document.querySelectorAll('.b-nav-item')[0].innerHTML = `<span>🏠</span>${t('home')}`;
+  document.querySelectorAll('.b-nav-item')[1].innerHTML = `<span>🏪</span>${t('menu')}`;
+  document.querySelectorAll('.b-nav-item')[3].innerHTML = `<span>🛒</span>${t('cart')}`;
+  document.querySelectorAll('.b-nav-item')[4].innerHTML = `<span>👤</span>${t('profile')}`;
+}
+
+// ==================== MENU LOGIC ====================
+function openMenu() {
+  $('mainModal').classList.add('menu-modal');
+  $('modalHeader').style.display = 'none';
+  $('modalContent').innerHTML = `
+    <div class="menu-title">
+      ${t('menu')}
+      <button class="close-menu" onclick="closeModal()">✕</button>
+    </div>
+    <div class="menu-item-3d" onclick="openModal('sell')"><span>➕</span> ${t('sell')}</div>
+    <div class="menu-item-3d" onclick="alert('Wallet feature coming soon!')"><span>💳</span> ${t('wallet')}</div>
+    <div class="menu-item-3d" onclick="toggleDarkMode(); closeModal();"><span>🌙</span> ${t('dark')}</div>
+    
+    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--shadow-dark);">
+      <div class="menu-item-3d" onclick="window.location.href='tel:0900684074'"><span>📞</span> 09 00 68 40 74</div>
+      <div class="menu-item-3d" onclick="window.location.href='mailto:molayedanel@gmail.com'"><span>📧</span> molayedanel@gmail.com</div>
+      <div class="menu-item-3d" onclick="window.location.href='https://t.me/vip_mall1'"><span>✈️</span> Telegram</div>
+      <div class="menu-item-3d" onclick="window.location.href='https://facebook.com'"><span>📘</span> Facebook</div>
+      <div class="menu-item-3d" onclick="window.location.href='https://instagram.com'"><span>📸</span> Instagram</div>
+    </div>
+
+    <div class="menu-item-3d logout" onclick="doLogout()" style="margin-top: 20px;"><span>🚪</span> ${t('logout')}</div>
+  `;
+  $('modalBack').classList.add('show');
+  history.pushState({ page: "menu" }, "menu", window.location.href);
+}
+
 // ==================== BACK BUTTON FIX ====================
 history.pushState({ page: "home" }, "home", window.location.href);
 window.addEventListener('popstate', function(event) {
@@ -272,6 +434,11 @@ window.addEventListener('popstate', function(event) {
   }
   if ($('authScreen').classList.contains('active')) {
     $('authScreen').classList.remove('active');
+    history.pushState({ page: "home" }, "home", window.location.href);
+    return;
+  }
+  if ($('vipDeliveryApp').classList.contains('active')) {
+    closeDelivery();
     history.pushState({ page: "home" }, "home", window.location.href);
     return;
   }
@@ -356,78 +523,16 @@ async function verifyPhoneCode() {
 function loginSuccess(identifier) {
   currentUser = identifier;
   localStorage.setItem('vip-user', JSON.stringify(currentUser));
-  if (!users[identifier]) users[identifier] = { name: identifier.split('@')[0] || 'Bezabh', phone: '0900684074', balance: 0 };
-  saveData(); $('authScreen').classList.remove('active'); closeModal(); 
-  openMenu(); // ከገባ በኋላ ወደ ሜኑ ይሄዳል
+  if (!users[identifier]) users[identifier] = { name: identifier.split('@')[0] || 'User', phone: identifier, balance: 0 };
+  saveData(); $('authScreen').classList.remove('active'); openMenu();
 }
 
 function doLogout() {
   window.fbSignOut(window.auth).catch(()=>{});
-  currentUser = null; localStorage.removeItem('vip-user'); closeModal(); 
+  currentUser = null; localStorage.removeItem('vip-user'); closeModal(); openMenu();
 }
 
 // ==================== UI FUNCTIONS ====================
-// የፕሮፋይል ገጹ ሙሉ በሙሉ ተወግዶ በምትኩ ሜኑ (Menu) ተሰርቷል
-function openProfile() { openMenu(); }
-
-function openMenu() {
-  $('modalTitle').innerText = 'Menu';
-  let userHtml = '';
-  
-  if (currentUser) {
-    let u = users[currentUser] || { name: 'Bezabh', phone: '0900684074' };
-    userHtml = `
-      <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid var(--surface);">
-        <div style="width:50px; height:50px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:bold;">${u.name[0] || 'B'}</div>
-        <div>
-          <div style="font-weight:800; font-size:16px; color:var(--text);">${u.name}</div>
-          <div style="font-size:12px; color:var(--text-light);">${currentUser.includes('@') ? currentUser : 'molayedanel@gmail.com'}</div>
-          <div style="font-size:12px; color:var(--text-light);">${u.phone}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  $('modalContent').innerHTML = `
-    ${userHtml}
-    <div class="menu-item" onclick="openModal('sell')">
-      <span>➕</span> Sell Item
-    </div>
-    <div class="menu-item" onclick="alert('Wallet feature coming soon!')">
-      <span>💳</span> Wallet
-    </div>
-    <div class="menu-item" onclick="toggleDarkMode()">
-      <span>🌙</span> Dark Mode
-    </div>
-    <!-- Support Info Added Here -->
-    <div class="menu-item" onclick="window.location.href='mailto:molayedanel@gmail.com'">
-      <span>📧</span> molayedanel@gmail.com
-    </div>
-    <div class="menu-item" onclick="window.location.href='tel:0900684074'">
-      <span>📞</span> 0900684074
-    </div>
-    <div class="menu-item" onclick="window.open('https://t.me/vip_mall1', '_blank')">
-      <span>✈️</span> Telegram Channel
-    </div>
-    <div class="menu-item" onclick="window.open('https://facebook.com', '_blank')">
-      <span>📘</span> Facebook
-    </div>
-    <div class="menu-item" onclick="window.open('https://instagram.com', '_blank')">
-      <span>📸</span> Instagram
-    </div>
-    
-    ${currentUser ? `<div class="menu-item" onclick="doLogout()" style="color:#ef4444;"><span>🚪</span> Logout</div>` : `<div class="menu-item" onclick="openAuthModal()" style="color:var(--primary);"><span>🔑</span> Login / Sign Up</div>`}
-  `;
-  $('modalBack').classList.add('show');
-  history.pushState({ page: "menu" }, "menu", window.location.href);
-}
-
-function closeProfile() { 
-  if ($('modalBack').classList.contains('show')) {
-    closeModal(); 
-  }
-}
-
 function renderProducts() {
   const q = $('search').value.toLowerCase(); const grid = $('products'); grid.innerHTML = ''; let count = 0;
   products.filter(p => (currentFilter === 'All' || p.cat === currentFilter) && p.name.toLowerCase().includes(q)).forEach(p => {
@@ -445,9 +550,11 @@ function renderProducts() {
 
 function openProductDetail(id) {
   const p = products.find(x => x.id === id); if (!p) return;
+  $('mainModal').classList.remove('menu-modal');
+  $('modalHeader').style.display = 'flex';
   $('modalTitle').innerText = 'Product Details';
   $('modalContent').innerHTML = `
-    <div style="background:var(--surface); border-radius:16px; overflow:hidden; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+    <div style="background:var(--card-bg); border-radius:16px; overflow:hidden; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
       <div style="height:250px; background:var(--bg); display:flex; align-items: center; justify-content:center;">
         ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:contain;">` : '<span style="font-size:80px">📦</span>'}
       </div>
@@ -464,52 +571,28 @@ function openProductDetail(id) {
 
 // ==================== SELL MODAL ====================
 function openModal(type) {
-  closeModal(); // Close menu first if open
-  
+  $('mainModal').classList.remove('menu-modal');
+  $('modalHeader').style.display = 'flex';
+
   if (type === 'sell') {
-    if (!currentUser) { openAuthModal(); return; }
-    setTimeout(() => {
-      $('modalTitle').innerText = 'Sell New Item';
-      $('modalContent').innerHTML = `
-        <div class="field"><input id="sellName" class="neu-input" placeholder="Product Name / የምርት ስም"></div>
-        <div class="field"><input id="sellPrice" type="number" class="neu-input" placeholder="Price (ETB) / ዋጋ በብር"></div>
-        <div class="field"><input id="sellLoc" class="neu-input" placeholder="Location / አድራሻ"></div>
-        <div class="field"><textarea id="sellDesc" class="neu-input" placeholder="Description / ማብራሪያ" rows="3"></textarea></div>
-        <div class="field"><input type="file" id="sellImg" accept="image/*" class="neu-input" style="padding:12px;"></div>
-        <div class="field"><input type="url" id="sellVideo" class="neu-input" placeholder="Video Link (YouTube) / የቪዲዮ ሊንክ"></div>
-        <button class="neu-btn" onclick="publishProduct()">Publish Item / ምርቱን አስገባ</button>
-      `;
-      $('modalBack').classList.add('show');
-      history.pushState({ page: "modal" }, "modal", window.location.href);
-    }, 300); // Small delay for smooth transition
+    if (!currentUser) { closeModal(); openAuthModal(); return; }
+    $('modalTitle').innerText = 'Sell New Item';
+    $('modalContent').innerHTML = `
+      <div class="field"><input id="sellName" class="neu-input" placeholder="Product Name / የምርት ስም"></div>
+      <div class="field"><input id="sellPrice" type="number" class="neu-input" placeholder="Price (ETB) / ዋጋ በብር"></div>
+      <div class="field"><input id="sellLoc" class="neu-input" placeholder="Location / አድራሻ"></div>
+      <div class="field"><textarea id="sellDesc" class="neu-input" placeholder="Description / ማብራሪያ" rows="3"></textarea></div>
+      <div class="field"><input type="file" id="sellImg" accept="image/*" class="neu-input" style="padding:12px;"></div>
+      <div class="field"><input type="url" id="sellVideo" class="neu-input" placeholder="Video Link (YouTube) / የቪዲዮ ሊንክ"></div>
+      <button class="neu-btn" onclick="publishProduct()">Publish Item / ምርቱን አስገባ</button>
+    `;
+    $('modalBack').classList.add('show');
   }
   else if (type === 'cart') {
-    setTimeout(() => {
-      $('modalTitle').innerText = 'My Cart';
-      $('modalContent').innerHTML = `<div style="text-align:center; padding:40px 20px;"><div style="font-size:60px; margin-bottom:16px;">🛒</div><h3>Your cart is empty</h3></div>`;
-      $('modalBack').classList.add('show');
-      history.pushState({ page: "modal" }, "modal", window.location.href);
-    }, 300);
+    $('modalTitle').innerText = 'My Cart';
+    $('modalContent').innerHTML = `<div style="text-align:center; padding:40px 20px;"><div style="font-size:60px; margin-bottom:16px;">🛒</div><h3>Your cart is empty</h3></div>`;
+    $('modalBack').classList.add('show');
   }
-}
-
-function openLanguageMenu() {
-  $('modalTitle').innerText = 'Select Language';
-  $('modalContent').innerHTML = `
-    <div class="menu-item">🇪🇹 አማርኛ (Amharic)</div>
-    <div class="menu-item">🇬🇧 English</div>
-    <div class="menu-item">🇨🇳 中文 (Chinese)</div>
-    <div class="menu-item">🇮🇳 हिन्दी (Hindi)</div>
-    <div class="menu-item">🇪🇸 Español (Spanish)</div>
-    <div class="menu-item">🇫🇷 Français (French)</div>
-    <div class="menu-item">🇸🇦 العربية (Arabic)</div>
-    <div class="menu-item">🇧🇩 বাংলা (Bengali)</div>
-    <div class="menu-item">🇷🇺 Русский (Russian)</div>
-    <div class="menu-item">🇵🇹 Português (Portuguese)</div>
-    <div class="menu-item">🇮🇩 Bahasa Indonesia</div>
-  `;
-  $('modalBack').classList.add('show');
-  history.pushState({ page: "modal" }, "modal", window.location.href);
 }
 
 function closeModal() { $('modalBack').classList.remove('show'); }
@@ -517,8 +600,6 @@ function closeModal() { $('modalBack').classList.remove('show'); }
 function toggleDarkMode() {
   const isDark = document.body.classList.toggle('dark-mode');
   localStorage.setItem('vip-theme', isDark ? 'dark' : 'light');
-  closeModal();
-  setTimeout(() => openMenu(), 200); // Re-open menu to show updated colors
 }
 
 function publishProduct() {
@@ -533,16 +614,7 @@ function publishProduct() {
 
   const saveProduct = (imgData) => {
     products.unshift({ 
-      id: Date.now(), 
-      name, 
-      cat: 'Other', 
-      price, 
-      loc, 
-      desc, 
-      img: imgData, 
-      video: video,
-      seller: currentUser, 
-      phone: users[currentUser]?.phone || '0900684074' 
+      id: Date.now(), name, cat: 'Other', price, loc, desc, img: imgData, video: video, seller: currentUser, phone: users[currentUser]?.phone || '0900684074' 
     });
     saveData(); closeModal(); renderProducts(); alert('✅ Item published!');
   };
@@ -554,13 +626,6 @@ function publishProduct() {
   } else {
     saveProduct('');
   }
-}
-
-function openVideo() {
-  $('modalTitle').innerText = 'VIP Videos';
-  $('modalContent').innerHTML = `<div style="text-align:center; padding:40px 20px;"><div style="font-size:60px; margin-bottom:16px;">🎬</div><h3>Coming Soon</h3></div>`;
-  $('modalBack').classList.add('show');
-  history.pushState({ page: "modal" }, "modal", window.location.href);
 }
 
 // Events
@@ -576,9 +641,8 @@ $('closeModal').onclick = function() { closeModal(); history.back(); };
 $('modalBack').onclick = function(e) { if (e.target === $('modalBack')) { closeModal(); history.back(); } };
 
 // Init
-if (localStorage.getItem('vip-theme') === 'dark') {
-  document.body.classList.add('dark-mode');
-}
+if (localStorage.getItem('vip-theme') === 'dark') document.body.classList.add('dark-mode');
+applyLanguage();
 renderProducts();
 </script>
 </body></html>
