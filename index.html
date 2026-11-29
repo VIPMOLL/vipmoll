@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#e0e5ec">
 <title>VIP MALL | Premium Marketplace</title>
 
-<!-- Firebase SDK -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPhoneNumber, RecaptchaVerifier, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -67,6 +66,20 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 .cat-item { white-space: nowrap; padding: 10px 16px; background: var(--bg); border-radius: 20px; box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); color: var(--text-light); font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.3s;}
 .cat-item.active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); color: var(--primary); }
 
+/* Slider & Cards */
+.slider-section { margin: 20px max(16px, calc((100vw - 1240px)/2)); display: flex; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
+.slider-section::-webkit-scrollbar { display: none; }
+.home-welcome-3d { flex: 0 0 85%; max-width: 350px; scroll-snap-align: center; background: var(--bg); border-radius: 24px; padding: 35px 24px; text-align: center; box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light); border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.home-welcome-3d h2 { font-size: 22px; font-weight: 900; margin: 0 0 12px; color: var(--text); }
+.home-welcome-3d p { font-size: 14px; color: var(--text-light); line-height: 1.5; margin: 0 0 24px; }
+.btn-phone-home { background: var(--primary); color: white; padding: 16px; border-radius: 16px; width: 100%; font-size: 16px; font-weight: 700; border: none; cursor: pointer; box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light); }
+.home-welcome-3d .small-text { font-size: 12px; color: var(--text-light); margin-top: 12px; }
+.admin-ad-card { flex: 0 0 85%; max-width: 350px; scroll-snap-align: center; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 24px; padding: 24px; color: white; box-shadow: 8px 8px 16px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.admin-ad-card::before { content: 'AD'; position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
+.admin-ad-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; }
+.admin-ad-card p { margin: 0; font-size: 13px; opacity: 0.9; line-height: 1.4; }
+.admin-ad-card .btn-ad { background: white; color: var(--primary); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; margin-top: 16px; cursor: pointer; width: fit-content; }
+
 /* Products */
 .wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
 .sectionhead { display: flex; justify-content: space-between; align-items: center; margin: 0 0 16px; }
@@ -112,65 +125,35 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 .close-x-btn { background: var(--bg); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; color: var(--text); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); display: flex; align-items: center; justify-content: center; transition: 0.2s;}
 .close-x-btn:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
 
-/* ================= PROFILE (MENU STYLE) ================= */
+/* Profile Page (Based on Image) */
 .profile-page { display: none; background: var(--bg); min-height: 100vh; position: fixed; inset: 0; z-index: 60; overflow-y: auto; padding-bottom: 80px; transition: 0.3s;}
 .profile-page.active { display: block; }
-.profile-top { display: flex; align-items: center; gap: 15px; padding: 20px; }
-.profile-photo { width: 70px; height: 70px; border-radius: 50%; background: var(--bg); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; }
-.profile-name-edit { flex: 1; }
-.profile-name-input { font-size: 22px; font-weight: 900; color: var(--text); background: transparent; border: none; outline: none; width: 100%; font-family: inherit; }
-.menu-container { margin: 0 20px 20px; background: var(--bg); border-radius: 20px; box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light); padding: 10px 0; }
-.menu-row { display: flex; align-items: center; gap: 15px; padding: 18px 20px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05); transition: 0.2s; }
-.menu-row:last-child { border-bottom: none; }
-.menu-row:active { background: rgba(0,0,0,0.05); }
-.menu-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--bg); box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 20px; }
-.menu-text { flex: 1; font-size: 16px; font-weight: 700; color: var(--text); }
-.menu-arrow { color: var(--text-light); font-size: 18px; }
-.menu-row.logout-row { color: #ef4444; }
-.menu-row.logout-row .menu-text { color: #ef4444; }
-.menu-row.logout-row .menu-icon-box { color: #ef4444; }
 
-/* ================= VIP DELIVERY 3D SYSTEM STYLES ================= */
+/* VIP DELIVERY SYSTEM STYLES */
 .delivery-app { display: none; flex-direction: column; height: 100vh; background: var(--bg); position: fixed; inset: 0; z-index: 70; overflow: hidden; }
 .delivery-app.active { display: flex; }
 .delivery-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--bg); z-index: 10; }
 .delivery-content { flex: 1; overflow-y: auto; padding-bottom: 80px; position: relative; }
-
-/* Live Map */
-#map { height: 45vh; width: 100%; border-radius: 0 0 30px 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 1; }
-
-/* Pool Card (Yango Style) */
+.map-3d { height: 50vh; background: #e5e9f0; position: relative; overflow: hidden; border-radius: 0 0 30px 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.map-grid-3d { width: 100%; height: 100%; background-image: linear-gradient(rgba(163,177,198,0.3) 2px, transparent 2px), linear-gradient(90deg, rgba(163,177,198,0.3) 2px, transparent 2px); background-size: 50px 50px; position: absolute; top: 0; left: 0; }
+.map-road { position: absolute; background: #a3b1c6; border-radius: 10px; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2), 2px 2px 5px rgba(255,255,255,0.5); }
+.driver-marker { position: absolute; top: 40%; left: 40%; font-size: 40px; transition: all 4s ease-in-out; z-index: 10; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3)); transform: scaleX(-1); }
 .pool-card { position: absolute; bottom: 20px; left: 20px; right: 20px; background: var(--bg); border-radius: 20px; padding: 20px; box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light); display: flex; flex-direction: column; gap: 15px; z-index: 20; }
 .status-toggle { display: flex; justify-content: space-between; align-items: center; }
 .toggle-btn { width: 50px; height: 50px; border-radius: 15px; background: var(--bg); border: none; box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--primary); }
-.toggle-btn:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
 .pool-stats { display: flex; gap: 10px; }
 .stat-box { flex: 1; background: var(--bg); border-radius: 15px; padding: 15px; text-align: center; box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
 .stat-val { font-size: 18px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
 .stat-lbl { font-size: 11px; color: var(--text-light); font-weight: 600; }
-
-/* 3D Order Card */
-.order-card-3d { background: var(--bg); border-radius: 20px; padding: 20px; box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); margin-bottom: 15px; }
-.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.order-price { font-size: 20px; font-weight: 900; color: var(--primary); }
-.order-details { font-size: 13px; color: var(--text-light); line-height: 1.5; margin-bottom: 15px; }
-.order-btn-group { display: flex; gap: 10px; }
-.order-btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-.order-btn.accept { background: var(--primary); color: white; box-shadow: 4px 4px 10px var(--shadow-dark); }
-.order-btn.decline { background: var(--bg); color: var(--text-light); box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
-
-/* Driver Registration */
-.driver-reg { padding: 20px; }
-.driver-reg h2 { text-align: center; margin-bottom: 20px; font-size: 22px; }
-.driver-reg input { margin-bottom: 15px; }
-
-/* Money/Messages/Profile */
 .money-page { padding: 20px; }
 .money-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 180px; background: var(--bg); border-radius: 20px; padding: 20px; box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light); margin-bottom: 20px; }
 .chart-bar { width: 12%; background: var(--primary); border-radius: 10px 10px 0 0; position: relative; box-shadow: 4px 4px 10px var(--shadow-dark); }
 .chart-bar span { position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 700; color: var(--text-light); }
 .balance-card { background: var(--bg); border-radius: 20px; padding: 25px; box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light); margin-bottom: 15px; }
 .balance-val { font-size: 28px; font-weight: 900; color: var(--text); margin-top: 10px; }
+.goal-card { background: var(--bg); border-radius: 20px; padding: 20px; box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light); margin-bottom: 15px; }
+.progress-bar { height: 12px; background: var(--bg); border-radius: 10px; box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); margin-top: 15px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 10px; width: 66%; }
 .messages-page { padding: 20px; }
 .msg-item-3d { display: flex; align-items: center; gap: 15px; padding: 15px; background: var(--bg); border-radius: 20px; box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); margin-bottom: 15px; cursor: pointer; transition: 0.2s; }
 .msg-icon-3d { width: 50px; height: 50px; border-radius: 50%; background: var(--bg); box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--text); }
@@ -192,15 +175,31 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 .d-nav-item.active { color: var(--primary); }
 .d-nav-item i { font-size: 24px; }
 
+/* ================= NEW PROFILE STYLES (Based on Image) ================= */
+.profile-top { display: flex; align-items: center; gap: 15px; padding: 20px; }
+.profile-photo { width: 70px; height: 70px; border-radius: 50%; background: var(--bg); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; }
+.profile-name-edit { flex: 1; }
+.profile-name-input { font-size: 22px; font-weight: 900; color: var(--text); background: transparent; border: none; outline: none; width: 100%; font-family: inherit; }
+
+.menu-container { margin: 0 20px 20px; background: var(--bg); border-radius: 20px; box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light); padding: 10px 0; }
+.menu-row { display: flex; align-items: center; gap: 15px; padding: 18px 20px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05); transition: 0.2s; }
+.menu-row:last-child { border-bottom: none; }
+.menu-row:active { background: rgba(0,0,0,0.05); }
+.menu-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--bg); box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.menu-text { flex: 1; font-size: 16px; font-weight: 700; color: var(--text); }
+.menu-arrow { color: var(--text-light); font-size: 18px; }
+
+.menu-row.logout-row { color: #ef4444; }
+.menu-row.logout-row .menu-text { color: #ef4444; }
+.menu-row.logout-row .menu-icon-box { color: #ef4444; }
+
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<!-- Google Maps API -->
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap" async defer></script>
 </head>
 <body>
 
-<!-- AUTH SCREEN (VIP MALL) -->
+<!-- AUTH SCREEN -->
 <div class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div id="loginView">
@@ -234,6 +233,7 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
       </div>
       <div class="auth-switch">Don't have an account? <span onclick="toggleAuthView('signup')">Create Account</span></div>
     </div>
+
     <div id="signupView" style="display:none">
       <div class="auth-title">Create Account</div>
       <div class="auth-sub">የእርስዎን መለያ ይፍጠሩ</div>
@@ -270,7 +270,6 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
       <button class="btn-phone-home" onclick="openAuthModal()">Continue with phone</button>
       <p class="small-text">We'll text a verification code to your number.</p>
     </div>
-    <!-- Ads -->
     <div class="admin-ad-card">
       <div><h3>🚀 ልዩ ማስታወቂያ!</h3><p>አሁን VIP MALL ላይ ይመዝገቡ እና በእጅዎ ላይ ያለውን ምርት ይሽጡ።</p></div>
       <button class="btn-ad" onclick="window.location.href='tel:0900684074'">Call Now</button>
@@ -298,8 +297,10 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
   </div>
 </div>
 
-<!-- PROFILE PAGE (MENU STYLE) -->
+<!-- PROFILE PAGE (የተስተካከለው ልክ በስእሉ መሰረት) -->
 <div class="profile-page" id="profilePage">
+  
+  <!-- Profile Header (Photo + Name) -->
   <div class="profile-top">
     <div class="profile-photo" onclick="document.getElementById('profilePicInput').click()">
       <span id="userAvatar">B</span>
@@ -310,6 +311,7 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
     </div>
   </div>
 
+  <!-- Menu List -->
   <div class="menu-container">
     <div class="menu-row" onclick="openModal('sell')">
       <div class="menu-icon-box">➕</div>
@@ -325,94 +327,66 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
     </div>
   </div>
 
+  <!-- Logout Row -->
   <div class="menu-container">
     <div class="menu-row logout-row" onclick="doLogout()">
       <div class="menu-icon-box">🚪</div>
       <div class="menu-text">Logout</div>
     </div>
   </div>
+  
+  <div style="height: 80px;"></div> <!-- Bottom Padding -->
 </div>
 
-<!-- ================= VIP DELIVERY APP SYSTEM (FULL 3D) ================= -->
+<!-- ================= VIP DELIVERY APP SYSTEM ================= -->
 <div id="vipDeliveryApp" class="delivery-app">
-  
-  <!-- DELIVERY HEADER -->
   <div class="delivery-header">
     <h2 style="margin:0; font-size:20px; font-weight:900;">VIP Delivery</h2>
     <button class="neu-btn" style="width:auto; padding:8px 16px; border-radius:20px; font-size:13px;" onclick="closeDelivery()">Exit App</button>
   </div>
 
-  <!-- DELIVERY CONTENT -->
   <div class="delivery-content">
-    
-    <!-- 1. POOL (LIVE MAP & ORDERS) -->
     <div id="delivery-pool" class="delivery-tab-content">
-      <div id="map"></div>
+      <div class="map-3d">
+        <div class="map-grid-3d"></div>
+        <div class="map-road" style="width: 200%; height: 20px; top: 30%; left: -20%; transform: rotate(15deg);"></div>
+        <div class="map-road" style="width: 200%; height: 25px; top: 60%; left: -20%; transform: rotate(-10deg);"></div>
+        <div class="map-road" style="width: 20px; height: 200%; top: -20%; left: 40%; transform: rotate(5deg);"></div>
+        <div class="driver-marker" id="delivery-car">🚗</div>
+      </div>
       
-      <div class="pool-card" id="pool-status-card">
+      <div class="pool-card">
         <div class="status-toggle">
           <button class="toggle-btn" onclick="alert('Settings')">⚙️</button>
           <div style="text-align:center;">
-            <div id="onlineStatusText" style="font-weight:900; font-size:18px; color:var(--text);">🔴 Offline</div>
-            <div id="onlineStatusSub" style="font-size:12px; color:var(--text-light);">Go online to see orders</div>
+            <div style="font-weight:900; font-size:18px; color:var(--text);">🟡 Online</div>
+            <div style="font-size:12px; color:var(--text-light);">Searching for orders</div>
           </div>
-          <button class="toggle-btn" style="color:var(--primary);" onclick="toggleOnlineStatus()">⏻</button>
+          <button class="toggle-btn" style="color:var(--primary);" onclick="alert('Power off')">⏻</button>
         </div>
         
-        <div id="activeOrderArea" style="display:none;">
-          <!-- Active Order UI (When accepted) -->
-          <div class="order-card-3d">
-            <div class="order-header">
-              <span>Order #1234</span>
-              <span class="order-price">ETB 150</span>
-            </div>
-            <div class="order-details">
-              📍 Pickup: Bole, Addis Ababa<br>
-              🏁 Dropoff: Piassa, Addis Ababa<br>
-              📦 Package: Small (1kg)
-            </div>
-            <div class="order-btn-group">
-              <button class="order-btn accept" onclick="completeOrder()">Arrived / Complete</button>
-            </div>
+        <div class="pool-stats">
+          <div class="stat-box">
+            <div class="stat-val">+100</div>
+            <div class="stat-lbl">Priority</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">ETB 253.89</div>
+            <div class="stat-lbl">1 trip today</div>
           </div>
         </div>
-
-        <div id="newOrderArea" style="display:none;">
-          <!-- New Order UI (When online) -->
-          <div class="order-card-3d">
-            <div class="order-header">
-              <span>New Order Available!</span>
-              <span class="order-price">ETB 250</span>
-            </div>
-            <div class="order-details">
-              📍 Pickup: Meskel Square<br>
-              🏁 Dropoff: CMC<br>
-              📦 Package: Medium (3kg)
-            </div>
-            <div class="order-btn-group">
-              <button class="order-btn decline" onclick="ignoreOrder()">Ignore</button>
-              <button class="order-btn accept" onclick="acceptOrder()">Accept</button>
-            </div>
+        
+        <div class="goal-card" style="margin-bottom:0; padding:15px;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;">
+            <span>Goal: 23-29 Nov</span>
+            <span>+ ETB 1,300.00</span>
           </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:66%;"></div></div>
+          <div style="text-align:right; font-size:11px; color:var(--text-light); margin-top:5px;">10 / 15 deliveries</div>
         </div>
       </div>
     </div>
 
-    <!-- 2. DRIVER REGISTRATION -->
-    <div id="delivery-reg" class="delivery-tab-content" style="display:none;">
-      <div class="driver-reg">
-        <h2>Become a Driver</h2>
-        <p style="text-align:center; font-size:14px; color:var(--text-light); margin-bottom:20px;">Fill out this form to join our delivery team.</p>
-        
-        <div class="field"><input type="text" class="neu-input" placeholder="Full Name"></div>
-        <div class="field"><input type="tel" class="neu-input" placeholder="Phone Number"></div>
-        <div class="field"><input type="text" class="neu-input" placeholder="Vehicle Type (Bicycle, Motorcycle, Car)"></div>
-        <div class="field"><input type="text" class="neu-input" placeholder="Plate Number (If Car)"></div>
-        <button class="neu-btn" onclick="alert('Registration submitted! We will contact you soon.')">Submit Application</button>
-      </div>
-    </div>
-
-    <!-- 3. MONEY -->
     <div id="delivery-money" class="delivery-tab-content" style="display:none;">
       <div class="money-page">
         <div class="money-chart">
@@ -440,7 +414,6 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
       </div>
     </div>
 
-    <!-- 4. MESSAGES -->
     <div id="delivery-messages" class="delivery-tab-content" style="display:none;">
       <div class="messages-page">
         <h2 style="text-align:center; margin-bottom:20px; font-size:22px;">Messages</h2>
@@ -465,7 +438,6 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
       </div>
     </div>
 
-    <!-- 5. PROFILE -->
     <div id="delivery-profile" class="delivery-tab-content" style="display:none;">
       <div class="profile-page-3d">
         <div class="profile-header-3d">
@@ -490,20 +462,25 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
         <div class="menu-list-3d">
           <div class="menu-list-item-3d">Service classes and options <span>›</span></div>
           <div class="menu-list-item-3d">Payment <span style="font-weight:400; color:var(--text-light);">Cash and card payment</span></div>
+          <div class="menu-list-item-3d">Gear <span>›</span></div>
         </div>
 
         <div class="menu-list-3d">
+          <div class="menu-list-item-3d"><span>🛠️ Troubleshooting</span> <span>›</span></div>
+          <div class="menu-list-item-3d"><span>📸 Photo check</span> <span>›</span></div>
+        </div>
+
+        <div class="menu-list-3d">
+          <div class="menu-list-item-3d"><span>⚙️ Settings</span> <span>›</span></div>
           <div class="menu-list-item-3d" onclick="closeDelivery()"><span>🚪 Exit App</span> <span>›</span></div>
         </div>
       </div>
     </div>
+  </div>
 
-  </div> <!-- End Content -->
-
-  <!-- DELIVERY BOTTOM NAV -->
   <div class="delivery-nav">
+    <div class="d-nav-item" onclick="switchDeliveryTab('pool', this)"><i class="fa-solid fa-box"></i>Orders</div>
     <div class="d-nav-item active" onclick="switchDeliveryTab('pool', this)"><i class="fa-solid fa-car"></i>Pool</div>
-    <div class="d-nav-item" onclick="switchDeliveryTab('reg', this)"><i class="fa-solid fa-id-card"></i>Register</div>
     <div class="d-nav-item" onclick="switchDeliveryTab('money', this)"><i class="fa-solid fa-wallet"></i>Money</div>
     <div class="d-nav-item" onclick="switchDeliveryTab('messages', this)"><i class="fa-solid fa-comment"></i>Messages</div>
     <div class="d-nav-item" onclick="switchDeliveryTab('profile', this)"><i class="fa-solid fa-user"></i>Profile</div>
@@ -542,10 +519,6 @@ let products = JSON.parse(localStorage.getItem('vip-products')) || [
 ];
 let currentFilter = 'All';
 let confirmationResult = null;
-let map;
-let driverMarker;
-let isOnline = false;
-let activeOrder = false;
 
 const $ = id => document.getElementById(id);
 
@@ -554,59 +527,13 @@ function saveData() {
   localStorage.setItem('vip-users', JSON.stringify(users));
 }
 
-// ==================== GOOGLE MAPS INIT ====================
-function initMap() {
-  // Default center (Addis Ababa)
-  const centerLoc = { lat: 9.0300, lng: 38.7400 }; 
-  
-  map = new google.maps.Map(document.getElementById("map"), {
-    center: centerLoc,
-    zoom: 14,
-    disableDefaultUI: true,
-    gestureHandling: "greedy",
-    styles: [
-      { elementType: "geometry", stylers: [{ color: "#242f3e" }] },
-      { elementType: "labels.text.stroke", stylers: [{ color: "#242f3e" }] },
-      { elementType: "labels.text.fill", stylers: [{ color: "#746855" }] },
-      { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#d59563" }] },
-      { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#d59563" }] },
-      { featureType: "road", elementType: "geometry", stylers: [{ color: "#38414e" }] },
-      { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#212a37" }] },
-      { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#9ca5b3" }] },
-      { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#746855" }] },
-      { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#1f2835" }] },
-      { featureType: "road.highway", elementType: "labels.text.fill", stylers: [{ color: "#f3d19c" }] },
-      { featureType: "water", elementType: "geometry", stylers: [{ color: "#17263c" }] },
-      { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#515c6d" }] },
-      { featureType: "water", elementType: "labels.text.stroke", stylers: [{ color: "#17263c" }] }
-    ]
-  });
-
-  // Create driver marker
-  driverMarker = new google.maps.Marker({
-    position: centerLoc,
-    map: map,
-    icon: {
-      path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
-      scale: 6,
-      fillColor: "#3b82f6",
-      fillOpacity: 1,
-      strokeWeight: 2,
-      strokeColor: "#ffffff",
-      rotation: 0
-    }
-  });
-}
-
 // ==================== DELIVERY APP LOGIC ====================
 function openDelivery() {
   $('mainApp').style.display = 'none';
   $('vipDeliveryApp').classList.add('active');
-  switchDeliveryTab('pool', document.querySelectorAll('.d-nav-item')[0]);
+  switchDeliveryTab('pool', document.querySelectorAll('.d-nav-item')[1]);
+  animateCar();
   history.pushState({ page: "delivery" }, "delivery", window.location.href);
-  
-  // Trigger map resize in case it was hidden
-  setTimeout(() => { if(map) google.maps.event.trigger(map, "resize"); }, 300);
 }
 
 function closeDelivery() {
@@ -622,73 +549,33 @@ function switchDeliveryTab(tab, navElement) {
   if(navElement) navElement.classList.add('active');
 }
 
-function toggleOnlineStatus() {
-  isOnline = !isOnline;
-  if (isOnline) {
-    $('onlineStatusText').innerHTML = '🟢 Online';
-    $('onlineStatusText').style.color = 'var(--primary)';
-    $('onlineStatusSub').innerText = 'Searching for orders...';
-    $('newOrderArea').style.display = 'block';
-    $('activeOrderArea').style.display = 'none';
-    
-    // Simulate driver moving
-    if(driverMarker) {
-      let lat = 9.0300;
-      let lng = 38.7400;
-      setInterval(() => {
-        if(!isOnline) return;
-        lat += (Math.random() - 0.5) * 0.001;
-        lng += (Math.random() - 0.5) * 0.001;
-        const newLoc = { lat: lat, lng: lng };
-        driverMarker.setPosition(newLoc);
-        map.panTo(newLoc);
-      }, 3000);
-    }
-  } else {
-    $('onlineStatusText').innerHTML = '🔴 Offline';
-    $('onlineStatusText').style.color = 'var(--text)';
-    $('onlineStatusSub').innerText = 'Go online to see orders';
-    $('newOrderArea').style.display = 'none';
-    $('activeOrderArea').style.display = 'none';
-    activeOrder = false;
-  }
+function animateCar() {
+  const car = $('delivery-car');
+  setInterval(() => {
+    const top = Math.random() * 60 + 20;
+    const left = Math.random() * 60 + 20;
+    car.style.top = top + '%';
+    car.style.left = left + '%';
+    car.style.transform = `scaleX(${Math.random() > 0.5 ? -1 : 1}) rotate(${Math.random() * 90 - 45}deg)`;
+  }, 4000);
 }
 
-function acceptOrder() {
-  activeOrder = true;
-  $('newOrderArea').style.display = 'none';
-  $('activeOrderArea').style.display = 'block';
-}
-
-function ignoreOrder() {
-  $('newOrderArea').style.display = 'none';
-  alert('Order ignored.');
-  setTimeout(() => {
-    if(isOnline && !activeOrder) $('newOrderArea').style.display = 'block';
-  }, 5000);
-}
-
-function completeOrder() {
-  activeOrder = false;
-  $('activeOrderArea').style.display = 'none';
-  alert('✅ Order Completed! ETB 250 added to your wallet.');
-  setTimeout(() => {
-    if(isOnline) $('newOrderArea').style.display = 'block';
-  }, 2000);
-}
-
-// ==================== MAIN APP LOGIC ====================
+// ==================== PROFILE PAGE ====================
 function openProfile() {
   $('profilePage').classList.add('active');
   window.scrollTo(0,0);
   if (currentUser) {
     let user = users[currentUser] || { name: 'Bezabh', phone: '0900684074', img: '' };
+    
+    // Load Name
     $('userNameDisplay').value = user.name || 'User';
+    
+    // Load Image
     const avatar = $('userAvatar');
     if (user.img) {
       avatar.innerHTML = `<img src="${user.img}" style="width:100%; height:100%; object-fit:cover;">`;
     } else {
-      avatar.innerHTML = (user.name || 'U')[0];
+      avatar.innerHTML = (user.name || 'U')[0]; // First letter
     }
   }
   history.pushState({ page: "profile" }, "profile", window.location.href);
