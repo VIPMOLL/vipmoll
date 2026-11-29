@@ -165,7 +165,7 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 .msg-title-3d { font-weight: 800; font-size: 16px; color: var(--text); }
 .msg-sub-3d { font-size: 12px; color: var(--text-light); margin-top: 4px; }
 
-/* Profile */
+/* Delivery Profile */
 .profile-page-3d { padding: 20px; }
 .profile-header-3d { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
 .avatar-3d { width: 80px; height: 80px; border-radius: 50%; background: var(--bg); box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 40px; }
@@ -291,7 +291,7 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
         <h3>🏪 ሱቅዎን ይክፈቱ</h3>
         <p>በVIP MALL ላይ ተቀላቅለው ምርቶችዎን ለሺዎች ያቅርቡ።</p>
       </div>
-      <button class="btn-ad" style="color: #4f46e5;" onclick="openMenu()">Learn More</button>
+      <button class="btn-ad" style="color: #4f46e5;" onclick="openProfile()">Learn More</button>
     </div>
   </div>
 
@@ -304,18 +304,66 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
   </div>
 </div>
 
+<!-- PROFILE PAGE (የተመለሰ) -->
+<div class="profile-page" id="profilePage" style="display: none; position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; padding-bottom: 80px;">
+  <div style="padding: 20px 16px; display: flex; align-items: center; gap: 16px;">
+    <button onclick="closeProfile()" style="background:none; border:none; font-size:24px; cursor:pointer; color:var(--text);">←</button>
+    <h2 style="margin:0; font-size:20px; font-weight:900; color:var(--text);">Profile</h2>
+  </div>
+
+  <div style="background: var(--surface); margin: 0 16px 20px; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 4px 4px 12px var(--shadow-dark);">
+    <div style="width:60px; height:60px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; margin:0 auto 12px; box-shadow: 4px 4px 8px var(--shadow-dark);">
+      <span id="userAvatar">B</span>
+    </div>
+    <h2 id="userNameDisplay" style="margin:0 0 4px; font-size:18px; color:var(--text);">Bezabh</h2>
+    <p id="userEmailDisplay" style="margin:0 0 4px; font-size:13px; color:var(--text-light);">molayedanel@gmail.com</p>
+    <p id="userPhoneDisplay" style="margin:0 0 16px; font-size:13px; color:var(--text-light);">0900684074</p>
+    <button class="neu-btn" onclick="doLogout()" style="color:var(--primary); background:var(--bg); box-shadow:inset 2px 2px 5px var(--shadow-dark);">Logout</button>
+  </div>
+
+  <div class="sell-ananas" onclick="openModal('sell')" style="background: var(--surface); margin: 0 16px 20px; padding: 20px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; color: var(--text); cursor: pointer; box-shadow: 4px 4px 12px var(--shadow-dark);">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="background: var(--primary); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">🏪</div>
+      <div>
+        <div style="font-weight:800;font-size:16px">Sell on VIP MALL</div>
+        <div style="font-size:12px;color:var(--text-light)">Register your shop and start selling</div>
+      </div>
+    </div>
+    <span style="font-size:20px; color:var(--text-light)">›</span>
+  </div>
+
+  <div style="margin: 0 16px 8px; font-size:12px; font-weight:800; color:var(--text-light); letter-spacing:1px;">PREFERENCES</div>
+  <div class="profile-list" style="margin: 0 16px 20px; background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 4px 4px 12px var(--shadow-dark);">
+    <div class="profile-list-item" onclick="toggleDarkMode()" style="padding: 16px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--bg); font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer;">
+      <span>🌙</span> Night mode
+    </div>
+    <div class="profile-list-item" onclick="alert('Settings')" style="padding: 16px; display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer;">
+      <span>⚙️</span> Settings
+      <span style="margin-left:auto; color:var(--text-light)">›</span>
+    </div>
+  </div>
+
+  <div style="margin: 0 16px 8px; font-size:12px; font-weight:800; color:var(--text-light); letter-spacing:1px;">SUPPORT</div>
+  <div class="profile-list" style="margin: 0 16px 20px; background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 4px 4px 12px var(--shadow-dark);">
+    <div class="profile-list-item" onclick="window.location.href='tel:0900684074'" style="padding: 16px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--bg); font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer;">
+      <span>📞</span> Call us
+      <span style="margin-left:auto; font-size:13px; color:var(--text-light);">09 00 68 40 74</span>
+    </div>
+    <div class="profile-list-item" onclick="window.location.href='https://t.me/vip_mall1'" style="padding: 16px; display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer;">
+      <span>✈️</span> Telegram
+      <span style="margin-left:auto; font-size:13px; color:var(--text-light);">@vip_mall1</span>
+    </div>
+  </div>
+</div>
+
 <!-- ================= VIP DELIVERY APP SYSTEM ================= -->
 <div id="vipDeliveryApp" class="delivery-app">
-  <!-- DELIVERY HEADER -->
   <div class="delivery-header">
     <h2 style="margin:0; font-size:20px; font-weight:900;">VIP Delivery</h2>
     <button class="neu-btn" style="width:auto; padding:8px 16px; border-radius:20px; font-size:13px;" onclick="closeDelivery()">Exit App</button>
   </div>
 
-  <!-- DELIVERY CONTENT -->
   <div class="delivery-content">
-    
-    <!-- 1. POOL (MAP) -->
     <div id="delivery-pool" class="delivery-tab-content">
       <div class="map-3d">
         <div class="map-grid-3d"></div>
@@ -357,7 +405,6 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
       </div>
     </div>
 
-    <!-- 2. MONEY -->
     <div id="delivery-money" class="delivery-tab-content" style="display:none;">
       <div class="money-page">
         <div class="money-chart">
@@ -385,11 +432,9 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
       </div>
     </div>
 
-    <!-- 3. MESSAGES -->
     <div id="delivery-messages" class="delivery-tab-content" style="display:none;">
       <div class="messages-page">
         <h2 style="text-align:center; margin-bottom:20px; font-size:22px;">Messages</h2>
-        
         <div class="msg-item-3d">
           <div class="msg-icon-3d" style="color:#f1c40f;">🎧</div>
           <div class="msg-text-3d"><div class="msg-title-3d">Support</div></div>
@@ -408,20 +453,9 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
           <div class="msg-text-3d"><div class="msg-title-3d">Warnings</div></div>
           <div style="font-size:12px; color:var(--text-light);">30 Oct</div>
         </div>
-        <div class="msg-item-3d">
-          <div class="msg-icon-3d" style="color:#2ecc71;">📰</div>
-          <div class="msg-text-3d"><div class="msg-title-3d">Service news</div></div>
-          <div>›</div>
-        </div>
-        <div class="msg-item-3d">
-          <div class="msg-icon-3d" style="color:#3498db;">💰</div>
-          <div class="msg-text-3d"><div class="msg-title-3d">Earnings</div></div>
-          <div>›</div>
-        </div>
       </div>
     </div>
 
-    <!-- 4. PROFILE -->
     <div id="delivery-profile" class="delivery-tab-content" style="display:none;">
       <div class="profile-page-3d">
         <div class="profile-header-3d">
@@ -455,19 +489,13 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
         </div>
 
         <div class="menu-list-3d">
-          <div class="menu-list-item-3d"><span>🎁 Promo codes</span> <span>›</span></div>
-        </div>
-
-        <div class="menu-list-3d">
           <div class="menu-list-item-3d"><span>⚙️ Settings</span> <span>›</span></div>
           <div class="menu-list-item-3d" onclick="closeDelivery()"><span>🚪 Exit App</span> <span>›</span></div>
         </div>
       </div>
     </div>
+  </div>
 
-  </div> <!-- End Content -->
-
-  <!-- DELIVERY BOTTOM NAV -->
   <div class="delivery-nav">
     <div class="d-nav-item" onclick="switchDeliveryTab('pool', this)"><i class="fa-solid fa-box"></i>Orders</div>
     <div class="d-nav-item active" onclick="switchDeliveryTab('pool', this)"><i class="fa-solid fa-car"></i>Pool</div>
@@ -479,13 +507,13 @@ body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80p
 
 <!-- MAIN BOTTOM NAV -->
 <div class="bottom-nav">
-  <div class="b-nav-item active" onclick="window.scrollTo(0,0); closeDelivery()"><span>🏠</span>Home</div>
-  <div class="b-nav-item" onclick="openMenu()"><span>🏪</span>Menu</div>
+  <div class="b-nav-item active" onclick="window.scrollTo(0,0); closeDelivery(); closeProfile()"><span>🏠</span>Home</div>
+  <div class="b-nav-item" onclick="openModal('sell')"><span>🏪</span>Sell</div>
   <div class="b-nav-item special" onclick="openDelivery()">
     <div class="icon-inner">🛵</div>
   </div>
   <div class="b-nav-item" onclick="openModal('cart')"><span>🛒</span>Cart</div>
-  <div class="b-nav-item" onclick="openMenu()"><span>👤</span>Profile</div>
+  <div class="b-nav-item" onclick="openProfile()"><span>👤</span>Profile</div>
 </div>
 
 <!-- MODAL CONTAINER -->
@@ -551,24 +579,31 @@ function animateCar() {
   }, 4000);
 }
 
-// ==================== MAIN APP LOGIC ====================
-function openMenu() {
-  $('mainModal').classList.remove('menu-modal');
-  $('modalHeader').style.display = 'none';
-  $('modalContent').innerHTML = `
-    <div style="font-size:24px; font-weight:800; color:var(--text); margin-bottom:24px; display:flex; justify-content:space-between; align-items:center;">
-      Menu <button style="background:none; border:none; font-size:24px; cursor:pointer; color:var(--text);" onclick="closeModal()">✕</button>
-    </div>
-    <div class="menu-item-3d" style="display:flex; align-items:center; gap:16px; padding:18px 20px; background:var(--bg); border-radius:16px; margin-bottom:12px; font-size:16px; font-weight:700; color:var(--text); box-shadow:6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); cursor:pointer;" onclick="openModal('sell')"><span>➕</span> Sell Item</div>
-  `;
-  $('modalBack').classList.add('show');
+// ==================== PROFILE PAGE ====================
+function openProfile() {
+  $('profilePage').style.display = 'block';
+  window.scrollTo(0,0);
+  if (currentUser) {
+    let user = users[currentUser] || { name: 'Bezabh', phone: '0900684074' };
+    $('userAvatar').innerText = user.name[0] || 'B';
+    $('userNameDisplay').innerText = user.name;
+    $('userEmailDisplay').innerText = currentUser.includes('@') ? currentUser : 'molayedanel@gmail.com';
+    $('userPhoneDisplay').innerText = user.phone;
+  }
+  history.pushState({ page: "profile" }, "profile", window.location.href);
 }
+function closeProfile() { $('profilePage').style.display = 'none'; }
 
 // ==================== BACK BUTTON FIX ====================
 history.pushState({ page: "home" }, "home", window.location.href);
 window.addEventListener('popstate', function(event) {
   if ($('modalBack').classList.contains('show')) {
     closeModal();
+    history.pushState({ page: "home" }, "home", window.location.href);
+    return;
+  }
+  if ($('profilePage').style.display === 'block') {
+    closeProfile();
     history.pushState({ page: "home" }, "home", window.location.href);
     return;
   }
@@ -663,12 +698,12 @@ function loginSuccess(identifier) {
   currentUser = identifier;
   localStorage.setItem('vip-user', JSON.stringify(currentUser));
   if (!users[identifier]) users[identifier] = { name: identifier.split('@')[0] || 'User', phone: identifier, balance: 0 };
-  saveData(); $('authScreen').classList.remove('active'); openMenu();
+  saveData(); $('authScreen').classList.remove('active'); openProfile();
 }
 
 function doLogout() {
   window.fbSignOut(window.auth).catch(()=>{});
-  currentUser = null; localStorage.removeItem('vip-user'); closeModal(); openMenu();
+  currentUser = null; localStorage.removeItem('vip-user'); closeModal(); closeProfile();
 }
 
 // ==================== UI FUNCTIONS ====================
