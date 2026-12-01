@@ -1,57 +1,874 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e0e5ec"><title>VIP MALL</title>
-<style>
-:root{--bg:#e9edf3;--fg:#202938;--muted:#687386;--accent:#6558e8;--shadow:7px 7px 16px #c8ced8,-7px -7px 16px #fff;--inset:inset 4px 4px 9px #c8ced8,inset -4px -4px 9px #fff}
-.dark{--bg:#202633;--fg:#f1f3f8;--muted:#aab4c3;--accent:#958cff;--shadow:7px 7px 16px #171c25,-7px -7px 16px #29303f;--inset:inset 4px 4px 9px #171c25,inset -4px -4px 9px #29303f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:var(--bg);color:var(--fg);box-shadow:var(--shadow);cursor:pointer}button.primary{background:var(--accent);color:white;box-shadow:none}input,select,textarea{width:100%;padding:12px;border:0;border-radius:11px;background:var(--bg);color:var(--fg);box-shadow:var(--inset);outline:0}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}.hidden{display:none!important}.muted{color:var(--muted)}.top{position:sticky;top:0;background:var(--bg);padding:13px 17px;display:flex;justify-content:space-between;align-items:center;z-index:5;border-bottom:1px solid #8883}.logo{font-size:23px;font-weight:900}.logo span{color:var(--accent)}main{max-width:1100px;margin:auto;padding:16px 14px 95px}.card,.hero,.product{padding:16px;border-radius:18px;box-shadow:var(--shadow);margin:13px 0}.hero{padding:24px}.hero h1{margin:0 0 6px;font-size:30px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}.product{margin:0;padding:10px;min-width:0}.pic{height:135px;border-radius:12px;background:var(--inset);display:grid;place-items:center;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.product h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.price{color:var(--accent);font-weight:800}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #8883;z-index:8}.nav button{box-shadow:none;background:transparent;font-size:11px;padding:6px}.nav button b{display:block;font-size:19px}.tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs .on{background:var(--accent);color:white}.auth{max-width:440px;margin:7vh auto;padding:16px}.auth h1{text-align:center}.auth .card{padding:20px}.section{margin:22px 0 10px}.section h2{font-size:19px}.notice{padding:12px;border-radius:12px;box-shadow:var(--inset);color:var(--muted);font-size:12px;margin-top:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:9px;border-bottom:1px solid #8885}.modal{position:fixed;inset:0;background:#0009;z-index:20;display:grid;place-items:center;padding:14px}.modal>div{background:var(--bg);padding:18px;border-radius:18px;width:min(500px,100%);max-height:90vh;overflow:auto}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#202938;color:white;padding:12px 17px;border-radius:12px;z-index:30}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats>div{padding:13px;border-radius:14px;box-shadow:var(--shadow)}@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.pic{height:170px}.stats{grid-template-columns:repeat(4,1fr)}}
-</style></head><body>
-<div id="auth" class="auth"><h1 class="logo"><span style="color:var(--accent)">VIP</span> MALL</h1><p class="muted" style="text-align:center">Your marketplace, everywhere.</p><div class="card"><div class="tabs"><button id="lt" class="on" onclick="tab('login')">Login</button><button id="rt" onclick="tab('register')">Register</button></div>
-<div id="login"><label>Email</label><input id="le" type="email"><label>Password</label><input id="lp" type="password"><button class="primary" style="width:100%;margin-top:14px" onclick="login()">Login</button></div>
-<div id="register" class="hidden"><label>Full name</label><input id="rn"><label>Email</label><input id="re" type="email"><label>Password (6+ characters)</label><input id="rp" type="password"><button class="primary" style="width:100%;margin-top:14px" onclick="register()">Create account</button></div><div class="notice">Firebase Email/Password sign-in must be enabled in Firebase Console.</div></div></div>
-<div id="app" class="hidden"><header class="top"><div class="logo"><span>VIP</span> MALL</div><div><button onclick="theme()">◐</button> <button onclick="go('cart')">🛒 <span id="cc">0</span></button></div></header>
-<main>
-<section id="home"><div class="hero"><h1>Discover something great.</h1><p class="muted">Shop products from sellers around you.</p></div><div class="row"><input id="search" placeholder="Search products..." oninput="render()"><button class="primary" onclick="render()">Search</button></div><div id="cats" class="row" style="overflow:auto;margin:12px 0"></div><div class="section"><h2>Products</h2></div><div id="products" class="grid"></div></section>
-<section id="account" class="hidden"><div class="section"><h2>My Account</h2></div><div class="card"><b id="pname"></b><p class="muted" id="pemail"></p><label>Display name</label><input id="ename"><label>Phone</label><input id="ephone" placeholder="+251..."><label>Photo URL</label><input id="ephoto"><button class="primary" onclick="saveProfile()">Save profile</button> <button onclick="logout()">Log out</button></div><div class="card"><h3>My Orders</h3><div id="myorders"></div></div><div class="card"><h3>Settings</h3><button onclick="theme()">Light / Dark mode</button></div></section>
-<section id="sell" class="hidden"><div class="section"><h2>Seller Center · Add Product</h2></div><div class="card"><label>Product name</label><input id="pt"><label>Price (ETB)</label><input id="pp" type="number"><label>Category</label><select id="pc"><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Vehicles</option><option>Other</option></select><label>Image URL</label><input id="pi" placeholder="https://..."><label>Description</label><textarea id="pd"></textarea><button class="primary" onclick="addProduct()">Publish product</button></div><div class="card"><h3>My Listings</h3><div id="listings"></div></div></section>
-<section id="orders" class="hidden"><h2>Order History</h2><div class="card" id="orderlist"></div></section>
-<section id="cart" class="hidden"><h2>Shopping Cart</h2><div class="card" id="cartlist"></div></section>
-<section id="admin" class="hidden"><h2>Admin Dashboard</h2><div class="stats" id="stats"></div><div class="card"><h3>Manage Orders</h3><div id="adminorders" class="tablewrap"></div></div><div class="card"><h3>Manage Users</h3><div id="adminusers" class="tablewrap"></div></div><div class="notice">To grant admin access, change the user's role to admin in Firebase Console. Never allow users to set their own role.</div></section>
-</main><nav class="nav"><button id="nh" class="on" onclick="go('home')"><b>⌂</b>Home</button><button onclick="go('orders')"><b>▤</b>Orders</button><button onclick="go('sell')"><b>＋</b>Sell</button><button onclick="go('account')"><b>♙</b>Account</button><button id="na" class="hidden" onclick="go('admin')"><b>⚙</b>Admin</button></nav></div>
-<div id="modal" class="modal hidden"><div><div class="row"><h2 id="mt"></h2><button onclick="closeModal()">✕</button></div><div id="mc"></div></div></div><div id="toast" class="toast hidden"></div>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#e0e5ec">
+<title>VIP MALL | Premium Marketplace</title>
+
 <script type="module">
-import{initializeApp}from'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}from'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,addDoc,getDocs,query,where,serverTimestamp,deleteDoc,onSnapshot}from'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-const config={apiKey:'AIzaSyB3Tlmdy7inGamQwb0CW_RbvBVo3-jCk7U',authDomain:'smart-trading-number-1.firebaseapp.com',projectId:'smart-trading-number-1',storageBucket:'smart-trading-number-1.firebasestorage.app',messagingSenderId:'1049167837633',appId:'1:104916783763:web:9e57f4ad25613988a1d740'};
-const a=initializeApp(config),auth=getAuth(a),db=getFirestore(a);window.F={auth,db,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,doc,getDoc,setDoc,updateDoc,collection,addDoc,getDocs,query,where,serverTimestamp,deleteDoc,onSnapshot};
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPhoneNumber, RecaptchaVerifier, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  const firebaseConfig = { apiKey: "AIzaSyB3Tlmdy7inGamQwb0CW_RbvBVo3-jCk7U", authDomain: "smart-trading-number-1.firebaseapp.com", projectId: "smart-trading-number-1", storageBucket: "smart-trading-number-1.firebasestorage.app", messagingSenderId: "1049167837633", appId: "1:1049167837633:web:9e57f4ad25613988a1d740" };
+  const app = initializeApp(firebaseConfig);
+  window.auth = getAuth(app);
+  window.fbCreateUser = createUserWithEmailAndPassword;
+  window.fbSignIn = signInWithEmailAndPassword;
+  window.fbPhoneSignIn = signInWithPhoneNumber;
+  window.fbRecaptcha = RecaptchaVerifier;
+  window.fbSignOut = signOut;
 </script>
+
+<style>
+:root {
+  --bg: #e0e5ec;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --shadow-light: #ffffff;
+  --shadow-dark: #a3b1c6;
+  --radius: 20px;
+  --header-h: 70px;
+  --card-bg: #e0e5ec;
+}
+
+body.dark-mode {
+  --bg: #0a0a0a;
+  --surface: #151515;
+  --text: #ffffff;
+  --text-light: #a1a1aa;
+  --primary: #ef4444; 
+  --primary-hover: #dc2626;
+  --shadow-light: #2a2a2a;
+  --shadow-dark: #000000;
+  --card-bg: #151515;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", Arial, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; transition: 0.3s; font-size: 15px; }
+
+.neu-input { width: 100%; padding: 16px 20px; border: none; outline: none; background: var(--bg); border-radius: 12px; box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); color: var(--text); font-size: 15px; font-weight: 500; transition: 0.3s; }
+.neu-btn { width: 100%; padding: 16px; border: none; outline: none; background: var(--primary); color: white; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light); transition: 0.2s; }
+.neu-btn:active { box-shadow: inset 4px 4px 8px var(--primary-hover); transform: translateY(2px); }
+
+/* Top Header */
+.top { position: sticky; top: 0; z-index: 40; background: var(--bg); display: flex; align-items: center; gap: 12px; padding: 12px max(16px, calc((100vw - 1240px)/2)); height: var(--header-h); box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: 0.3s; }
+.logo-img { height: 40px; object-fit: contain; border-radius: 8px; }
+.search { flex: 1; position: relative; }
+.search input { width: 100%; border: none; border-radius: 24px; background: var(--bg); padding: 12px 20px 12px 44px; color: var(--text); box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); font-size: 15px; transition: 0.3s;}
+.search::before { content: '🔍'; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text-light); }
+
+/* Category Nav */
+.cat-nav { background: var(--bg); padding: 10px max(16px, calc((100vw - 1240px)/2)); display: flex; overflow-x: auto; gap: 12px; scrollbar-width: none; border-bottom: 1px solid var(--surface); transition: 0.3s;}
+.cat-nav::-webkit-scrollbar { display: none; }
+.cat-item { white-space: nowrap; padding: 10px 16px; background: var(--bg); border-radius: 20px; box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); color: var(--text-light); font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.3s;}
+.cat-item.active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); color: var(--primary); }
+
+/* Slider & Cards */
+.slider-section { margin: 20px max(16px, calc((100vw - 1240px)/2)); display: flex; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
+.slider-section::-webkit-scrollbar { display: none; }
+.home-welcome-3d { flex: 0 0 85%; max-width: 350px; scroll-snap-align: center; background: var(--bg); border-radius: 24px; padding: 35px 24px; text-align: center; box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light); border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.home-welcome-3d h2 { font-size: 22px; font-weight: 900; margin: 0 0 12px; color: var(--text); }
+.home-welcome-3d p { font-size: 14px; color: var(--text-light); line-height: 1.5; margin: 0 0 24px; }
+.btn-phone-home { background: var(--primary); color: white; padding: 16px; border-radius: 16px; width: 100%; font-size: 16px; font-weight: 700; border: none; cursor: pointer; box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light); }
+.home-welcome-3d .small-text { font-size: 12px; color: var(--text-light); margin-top: 12px; }
+.admin-ad-card { flex: 0 0 85%; max-width: 350px; scroll-snap-align: center; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 24px; padding: 24px; color: white; box-shadow: 8px 8px 16px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.admin-ad-card::before { content: 'AD'; position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
+.admin-ad-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; }
+.admin-ad-card p { margin: 0; font-size: 13px; opacity: 0.9; line-height: 1.4; }
+.admin-ad-card .btn-ad { background: white; color: var(--primary); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; margin-top: 16px; cursor: pointer; width: fit-content; }
+
+/* Products */
+.wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
+.sectionhead { display: flex; justify-content: space-between; align-items: center; margin: 0 0 16px; }
+.sectionhead h2 { font-size: 20px; margin: 0; font-weight: 800; color: var(--text); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+.product { background: var(--bg); border-radius: var(--radius); overflow: hidden; box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); padding: 12px; cursor: pointer; position: relative; transition: 0.3s;}
+.photo { aspect-ratio: 1; background: var(--bg); border-radius: 12px; box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); display: grid; place-items: center; font-size: 50px; margin-bottom: 12px; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.tag { position: absolute; top: 20px; left: 20px; background: var(--primary); color: white; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
+.pbody h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.price { font-size: 16px; font-weight: 900; color: var(--primary); }
+.meta { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+/* Auth Screen */
+.auth-screen { position: fixed; inset: 0; background: var(--bg); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; transition: 0.3s;}
+.auth-screen.active { display: flex; }
+.auth-card { width: 100%; max-width: 380px; text-align: center; padding: 40px 30px; background: var(--bg); border-radius: var(--radius); box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light); border: 1px solid rgba(128,128,128,0.1); transition: 0.3s; }
+.auth-title { font-size: 24px; font-weight: 900; margin: 0 0 8px; color: var(--text); }
+.auth-sub { font-size: 14px; color: var(--text-light); margin: 0 0 30px; }
+.auth-switch { margin-top: 24px; font-size: 14px; color: var(--text-light); }
+.auth-switch span { color: var(--primary); cursor: pointer; font-weight: 800; }
+.auth-error { color: var(--primary); font-size: 13px; font-weight: 700; margin-top: 15px; }
+.field { position: relative; margin-bottom: 16px; }
+.eye-icon { position: absolute; right: 16px; bottom: 16px; cursor: pointer; font-size: 18px; color: var(--text-light); }
+.login-tabs { display: flex; background: var(--bg); padding: 6px; border-radius: 16px; box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); margin-bottom: 24px; transition: 0.3s;}
+.login-tabs button { flex: 1; padding: 12px; border-radius: 12px; border: none; background: transparent; color: var(--text-light); font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s;}
+.login-tabs button.active { background: var(--bg); color: var(--primary); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg); display: flex; justify-content: space-around; align-items: center; padding: 8px 0 16px 0; z-index: 50; box-shadow: 0 -4px 12px var(--shadow-dark); transition: 0.3s;}
+.b-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-light); font-size: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; width: 60px; }
+.b-nav-item.active { color: var(--primary); }
+.b-nav-item span:first-child { font-size: 22px; }
+.b-nav-item.special { width: 60px; height: 60px; border-radius: 50%; background: var(--bg); margin-top: -30px; box-shadow: 4px 4px 12px var(--shadow-dark), -4px -4px 12px var(--shadow-light); justify-content: center; align-items: center; display: flex; position: relative; }
+.b-nav-item.special .icon-inner { width: 48px; height: 48px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+/* Modal */
+.modalback { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 100; align-items: flex-end; justify-content: center; padding: 0; }
+.modalback.show { display: flex; }
+.modal { width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; background: var(--bg); border-radius: 30px 30px 0 0; padding: 24px; box-shadow: 0 -10px 40px var(--shadow-dark); animation: slideUp 0.3s; transition: background 0.3s; }
+.modalhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modalhead h2 { font-size: 20px; font-weight: 800; margin: 0; color: var(--text); }
+.close-x-btn { background: var(--bg); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; color: var(--text); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); display: flex; align-items: center; justify-content: center; transition: 0.2s;}
+.close-x-btn:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+
+/* PROFILE (MENU STYLE) */
+.profile-page { display: none; background: var(--bg); min-height: 100vh; position: fixed; inset: 0; z-index: 60; overflow-y: auto; padding-bottom: 80px; transition: 0.3s;}
+.profile-page.active { display: block; }
+.profile-top { display: flex; align-items: center; gap: 15px; padding: 20px; }
+.profile-photo { width: 70px; height: 70px; border-radius: 50%; background: var(--bg); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; }
+.profile-name-edit { flex: 1; }
+.profile-name-input { font-size: 22px; font-weight: 900; color: var(--text); background: transparent; border: none; outline: none; width: 100%; font-family: inherit; }
+.menu-container { margin: 0 20px 20px; background: var(--bg); border-radius: 20px; box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light); padding: 10px 0; }
+.menu-row { display: flex; align-items: center; gap: 15px; padding: 18px 20px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05); transition: 0.2s; }
+.menu-row:last-child { border-bottom: none; }
+.menu-row:active { background: rgba(0,0,0,0.05); }
+.menu-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--bg); box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.menu-text { flex: 1; font-size: 16px; font-weight: 700; color: var(--text); }
+.menu-arrow { color: var(--text-light); font-size: 18px; }
+.menu-row.logout-row { color: #ef4444; }
+.menu-row.logout-row .menu-text { color: #ef4444; }
+.menu-row.logout-row .menu-icon-box { color: #ef4444; }
+
+/* ================= VIP DELIVERY 3D SYSTEM (YANGO STYLE) ================= */
+.delivery-app { display: none; flex-direction: column; height: 100vh; background: var(--bg); position: fixed; inset: 0; z-index: 70; overflow: hidden; }
+.delivery-app.active { display: flex; }
+
+/* Google Map Container */
+#map { height: 55vh; width: 100%; z-index: 1; }
+
+/* Bottom Sheet (Yango Style) */
+.pool-sheet { 
+  position: absolute; 
+  bottom: 0; 
+  left: 0; 
+  right: 0; 
+  background: var(--bg); 
+  border-radius: 30px 30px 0 0; 
+  padding: 24px 20px; 
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.15); 
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.icon-btn-round { width: 50px; height: 50px; border-radius: 50%; background: var(--bg); border: none; box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light); font-size: 20px; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.icon-btn-round:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+
+.status-text { text-align: center; }
+.status-text h2 { margin: 0; font-size: 24px; font-weight: 900; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.status-text p { margin: 4px 0 0; font-size: 14px; color: var(--text-light); }
+
+/* Stats Row */
+.stats-row { display: flex; gap: 12px; }
+.stat-card { flex: 1; background: var(--bg); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 12px; box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+.stat-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.stat-info { display: flex; flex-direction: column; }
+.stat-label { font-size: 11px; color: var(--text-light); font-weight: 600; }
+.stat-value { font-size: 15px; font-weight: 800; color: var(--text); }
+
+/* Goals */
+.goal-card-yango { background: var(--bg); border-radius: 16px; padding: 16px; box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light); }
+.goal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.goal-title { font-size: 14px; color: var(--text-light); font-weight: 600; }
+.goal-date { font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; }
+.goal-amount { font-size: 18px; font-weight: 900; color: var(--text); }
+.progress-container { height: 8px; background: var(--surface); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 4px; }
+.progress-text { text-align: right; font-size: 12px; color: var(--text-light); font-weight: 600; }
+
+/* Delivery Bottom Nav */
+.delivery-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg); display: flex; justify-content: space-around; align-items: center; padding: 10px 0 20px 0; box-shadow: 0 -4px 12px var(--shadow-dark); z-index: 80; }
+.d-nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-light); font-size: 11px; font-weight: 600; cursor: pointer; width: 60px; }
+.d-nav-item.active { color: var(--text); }
+.d-nav-item i { font-size: 24px; }
+
+/* Floating Search Button */
+.floating-search { position: absolute; top: 20px; left: 20px; z-index: 10; width: 50px; height: 50px; border-radius: 50%; background: var(--bg); box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; }
+
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Maps API -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap" async defer></script>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div id="loginView">
+      <div class="auth-title">Welcome Back</div>
+      <div class="auth-sub">ወደ VIP MALL እንኳን ደህና መጡ</div>
+      <div class="login-tabs" id="loginTabs">
+        <button class="active" onclick="switchAuthTab('email')">Email</button>
+        <button onclick="switchAuthTab('phone')">Phone</button>
+      </div>
+      <div id="emailLoginForm">
+        <div class="field"><input type="email" id="loginEmail" class="neu-input" placeholder="Email Address"></div>
+        <div class="field"><input type="password" id="loginPassword" class="neu-input" placeholder="Password"><span class="eye-icon" onclick="togglePass('loginPassword', this)">👁️</span></div>
+        <button class="neu-btn" onclick="doEmailLogin()">Login</button>
+      </div>
+      <div id="phoneLoginForm" style="display:none">
+        <div class="field"><input type="tel" id="loginPhone" class="neu-input" placeholder="09XXXXXXXX"></div>
+        <button class="neu-btn" onclick="doPhoneLogin()" id="sendSmsBtn">Send SMS Code</button>
+        <div id="otpInputDiv" style="display:none; margin-top:16px;">
+          <p style="font-size:12px; color:var(--text-light); margin-bottom:10px;">Enter 6-digit code</p>
+          <div class="otp-container" style="display:flex; gap:8px; justify-content:center; margin:20px 0;">
+            <input type="text" maxlength="1" class="neu-input otp-input" style="width:45px; height:55px; text-align:center; font-size:20px; padding:0;" oninput="moveFocus(this, 1)">
+            <input type="text" maxlength="1" class="neu-input otp-input" style="width:45px; height:55px; text-align:center; font-size:20px; padding:0;" oninput="moveFocus(this, 2)">
+            <input type="text" maxlength="1" class="neu-input otp-input" style="width:45px; height:55px; text-align:center; font-size:20px; padding:0;" oninput="moveFocus(this, 3)">
+            <input type="text" maxlength="1" class="neu-input otp-input" style="width:45px; height:55px; text-align:center; font-size:20px; padding:0;" oninput="moveFocus(this, 4)">
+            <input type="text" maxlength="1" class="neu-input otp-input" style="width:45px; height:55px; text-align:center; font-size:20px; padding:0;" oninput="moveFocus(this, 5)">
+            <input type="text" maxlength="1" class="neu-input otp-input" style="width:45px; height:55px; text-align:center; font-size:20px; padding:0;" oninput="moveFocus(this, 6)">
+          </div>
+          <button class="neu-btn" onclick="verifyPhoneCode()">Verify Access</button>
+        </div>
+        <div id="recaptcha-container"></div>
+      </div>
+      <div class="auth-switch">Don't have an account? <span onclick="toggleAuthView('signup')">Create Account</span></div>
+    </div>
+
+    <div id="signupView" style="display:none">
+      <div class="auth-title">Create Account</div>
+      <div class="auth-sub">የእርስዎን መለያ ይፍጠሩ</div>
+      <div class="field"><input type="text" id="signupName" class="neu-input" placeholder="Full Name"></div>
+      <div class="field"><input type="email" id="signupEmail" class="neu-input" placeholder="Email Address"></div>
+      <div class="field"><input type="password" id="signupPassword" class="neu-input" placeholder="Password (min 6 chars)"><span class="eye-icon" onclick="togglePass('signupPassword', this)">👁️</span></div>
+      <div class="field"><input type="tel" id="signupPhone" class="neu-input" placeholder="Phone Number (09...)"></div>
+      <button class="neu-btn" onclick="doSignup()">Create Account</button>
+      <div class="auth-switch">Already have an account? <span onclick="toggleAuthView('login')">Login</span></div>
+    </div>
+    <div class="auth-error" id="authError"></div>
+  </div>
+</div>
+
+<!-- MAIN APP (VIP MALL) -->
+<div id="mainApp">
+  <header class="top">
+    <img src="logo.png" alt="VIP MALL" class="logo-img" onerror="this.outerHTML='<div style=\'font-size:20px;font-weight:900;color:var(--primary)\'>VIP MALL</div>'">
+    <div class="search"><input id="search" placeholder="ምርቶችን ይፈልጉ..."></div>
+  </header>
+
+  <nav class="cat-nav">
+    <div class="cat-item active" data-filter="All">🏠 ሁሉም</div>
+    <div class="cat-item" data-filter="Electronics">📱 ኤሌክትሮኒክስ</div>
+    <div class="cat-item" data-filter="Fashion">👕 ልብስ</div>
+    <div class="cat-item" data-filter="Home">🛋️ የቤት ዕቃ</div>
+    <div class="cat-item" data-filter="Vehicles">🚗 መኪና</div>
+  </nav>
+
+  <div class="slider-section">
+    <div class="home-welcome-3d" id="homeWelcomeCard">
+      <h2>Welcome to VIP MALL</h2>
+      <p>Sign in with your phone to track orders, save wishlists and get support.</p>
+      <button class="btn-phone-home" onclick="openAuthModal()">Continue with phone</button>
+      <p class="small-text">We'll text a verification code to your number.</p>
+    </div>
+    <div class="admin-ad-card">
+      <div><h3>🚀 ልዩ ማስታወቂያ!</h3><p>አሁን VIP MALL ላይ ይመዝገቡ እና በእጅዎ ላይ ያለውን ምርት ይሽጡ።</p></div>
+      <button class="btn-ad" onclick="window.location.href='tel:0900684074'">Call Now</button>
+    </div>
+    <div class="admin-ad-card" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+      <div><h3>🎁 ቅናሽ!</h3><p>እስከ 50% ቅናሽ በተመረጡ ምርቶች ላይ። አያምልጥዎት!</p></div>
+      <button class="btn-ad" style="color: #d97706;" onclick="alert('Coming soon!')">Shop Now</button>
+    </div>
+    <div class="admin-ad-card" style="background: linear-gradient(135deg, #10b981, #059669);">
+      <div><h3>🛵 VIP Delivery</h3><p>ፈጣን እና አስተማማኝ የደሊቨሪ አገልግሎት አሁን ተጀመረ።</p></div>
+      <button class="btn-ad" style="color: #059669;" onclick="openDelivery()">Try Now</button>
+    </div>
+    <div class="admin-ad-card" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">
+      <div><h3>🏪 ሱቅዎን ይክፈቱ</h3><p>በVIP MALL ላይ ተቀላቅለው ምርቶችዎን ለሺዎች ያቅርቡ።</p></div>
+      <button class="btn-ad" style="color: #4f46e5;" onclick="openProfile()">Learn More</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sectionhead">
+      <h2>Featured Products</h2>
+      <span style="font-size:13px; color:var(--text-light); font-weight:600" id="count">0 items</span>
+    </div>
+    <div class="grid" id="products"></div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="profile-page" id="profilePage">
+  <div class="profile-top">
+    <div class="profile-photo" onclick="document.getElementById('profilePicInput').click()">
+      <span id="userAvatar">B</span>
+      <input type="file" id="profilePicInput" accept="image/*" style="display:none;" onchange="changeProfilePic(this)">
+    </div>
+    <div class="profile-name-edit">
+      <input type="text" id="userNameDisplay" class="profile-name-input" value="Bezabh" onchange="updateName(this.value)">
+    </div>
+  </div>
+
+  <div class="menu-container">
+    <div class="menu-row" onclick="openModal('sell')">
+      <div class="menu-icon-box">➕</div>
+      <div class="menu-text">Sell Item</div>
+    </div>
+    <div class="menu-row" onclick="alert('Wallet feature coming soon!')">
+      <div class="menu-icon-box">💳</div>
+      <div class="menu-text">Wallet</div>
+    </div>
+    <div class="menu-row" onclick="toggleDarkMode()">
+      <div class="menu-icon-box">🌙</div>
+      <div class="menu-text">Dark Mode</div>
+    </div>
+  </div>
+
+  <div class="menu-container">
+    <div class="menu-row logout-row" onclick="doLogout()">
+      <div class="menu-icon-box">🚪</div>
+      <div class="menu-text">Logout</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIP DELIVERY APP SYSTEM (YANGO STYLE) ================= -->
+<div id="vipDeliveryApp" class="delivery-app">
+  
+  <!-- 1. POOL / MAP TAB -->
+  <div id="delivery-pool" class="delivery-tab-content">
+    <div id="map"></div>
+    <div class="floating-search"><i class="fa-solid fa-magnifying-glass"></i></div>
+    
+    <div class="pool-sheet">
+      <div class="status-header">
+        <button class="icon-btn-round" onclick="alert('Settings')"><i class="fa-solid fa-power-off"></i></button>
+        <div class="status-text">
+          <h2><span style="color: #f59e0b;">●</span> Online</h2>
+          <p>Searching for orders</p>
+        </div>
+        <button class="icon-btn-round" onclick="alert('Filter')"><i class="fa-solid fa-sliders"></i></button>
+      </div>
+      
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Priority</span>
+            <span class="stat-value">+100</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">1 trip</span>
+            <span class="stat-value">ETB 253.89</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-card-yango">
+        <div class="goal-header">
+          <div>
+            <div class="goal-title">Goal</div>
+            <div class="goal-date">23–29 November</div>
+          </div>
+          <div class="goal-amount">+ ETB 1,300.00</div>
+        </div>
+        <div class="progress-container">
+          <div class="progress-fill" style="width: 66%;"></div>
+        </div>
+        <div class="progress-text">10 / 15 deliveries</div>
+      </div>
+
+      <div class="goal-card-yango">
+        <div class="goal-header">
+          <div>
+            <div class="goal-title">Goal</div>
+            <div class="goal-date">30 November–6 December</div>
+          </div>
+          <div class="goal-amount">+ ETB 280.00</div>
+        </div>
+        <div class="progress-container">
+          <div class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="progress-text">0 / 5 deliveries</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MONEY TAB -->
+  <div id="delivery-money" class="delivery-tab-content" style="display:none; padding-top:20px;">
+    <div class="money-page">
+      <div class="money-chart">
+        <div class="chart-bar" style="height:60%;"><span>Mo</span></div>
+        <div class="chart-bar" style="height:80%;"><span>Tu</span></div>
+        <div class="chart-bar" style="height:30%;"><span>We</span></div>
+        <div class="chart-bar" style="height:20%;"><span>Th</span></div>
+        <div class="chart-bar" style="height:70%;"><span>Fr</span></div>
+        <div class="chart-bar" style="height:50%;"><span>Sa</span></div>
+        <div class="chart-bar active" style="height:90%; box-shadow: 4px 4px 10px var(--primary);"><span style="color:var(--text);">Su</span></div>
+      </div>
+      <div class="balance-card">
+        <div style="font-size:14px; color:var(--text-light); font-weight:600;">Today</div>
+        <div class="balance-val" style="color:var(--primary);">ETB 253.89</div>
+      </div>
+      <div class="balance-card">
+        <div style="font-size:14px; color:var(--text-light); font-weight:600;">Balance</div>
+        <div class="balance-val">ETB 1,196.32</div>
+        <div style="margin-top:15px; padding-top:15px; border-top:1px solid var(--surface); font-size:12px; color:var(--text-light);">
+          Service partner: Melke
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MESSAGES TAB -->
+  <div id="delivery-messages" class="delivery-tab-content" style="display:none; padding-top:20px;">
+    <div class="messages-page">
+      <h2 style="text-align:center; margin-bottom:20px; font-size:22px;">Messages</h2>
+      <div class="msg-item-3d">
+        <div class="msg-icon-3d" style="color:#f1c40f;">🎧</div>
+        <div class="msg-text-3d"><div class="msg-title-3d">Support</div></div>
+        <div>›</div>
+      </div>
+      <div class="msg-item-3d">
+        <div class="msg-icon-3d" style="color:#f1c40f;">🤝</div>
+        <div class="msg-text-3d">
+          <div class="msg-title-3d">From Melke</div>
+          <div class="msg-sub-3d">እንኳን ደህና መጡ! 16,000 ብር 🎁</div>
+        </div>
+        <div style="font-size:12px; color:var(--text-light);">5 Nov</div>
+      </div>
+      <div class="msg-item-3d">
+        <div class="msg-icon-3d" style="color:#e74c3c;">⚠️</div>
+        <div class="msg-text-3d"><div class="msg-title-3d">Warnings</div></div>
+        <div style="font-size:12px; color:var(--text-light);">30 Oct</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PROFILE TAB -->
+  <div id="delivery-profile" class="delivery-tab-content" style="display:none; padding-top:20px;">
+    <div class="profile-page-3d">
+      <div class="profile-header-3d">
+        <div class="avatar-3d">👨🏾</div>
+        <div class="profile-info-3d">
+          <h2>Bezabh ></h2>
+          <div style="font-size:12px; color:var(--text-light);">Delivery Partner (Melke)</div>
+        </div>
+      </div>
+      <div class="rating-box">
+        <div class="rating-card">
+          <div class="rating-val">4.92 ⭐</div>
+          <div class="rating-lbl">Rating</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-val">—</div>
+          <div class="rating-lbl">Level</div>
+        </div>
+      </div>
+      <div class="menu-list-3d">
+        <div class="menu-list-item-3d">Service classes and options <span>›</span></div>
+        <div class="menu-list-item-3d">Payment <span style="font-weight:400; color:var(--text-light);">Cash and card payment</span></div>
+        <div class="menu-list-item-3d">Gear <span>›</span></div>
+      </div>
+      <div class="menu-list-3d">
+        <div class="menu-list-item-3d"><span>🛠️ Troubleshooting</span> <span>›</span></div>
+        <div class="menu-list-item-3d"><span>📸 Photo check</span> <span>›</span></div>
+      </div>
+      <div class="menu-list-3d">
+        <div class="menu-list-item-3d"><span>⚙️ Settings</span> <span>›</span></div>
+        <div class="menu-list-item-3d" onclick="closeDelivery()"><span>🚪 Exit App</span> <span>›</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELIVERY BOTTOM NAV -->
+  <div class="delivery-nav">
+    <div class="d-nav-item" onclick="switchDeliveryTab('pool', this)"><i class="fa-solid fa-box"></i>Orders</div>
+    <div class="d-nav-item active" onclick="switchDeliveryTab('pool', this)"><i class="fa-solid fa-square-parking"></i>Pool</div>
+    <div class="d-nav-item" onclick="switchDeliveryTab('money', this)"><i class="fa-solid fa-wallet"></i>Money</div>
+    <div class="d-nav-item" onclick="switchDeliveryTab('messages', this)"><i class="fa-solid fa-comment"></i>Messages</div>
+    <div class="d-nav-item" onclick="switchDeliveryTab('profile', this)"><i class="fa-solid fa-user"></i>Profile</div>
+  </div>
+</div>
+
+<!-- MAIN BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="b-nav-item active" onclick="window.scrollTo(0,0); closeDelivery(); closeProfile()"><span>🏠</span>Home</div>
+  <div class="b-nav-item" onclick="openModal('sell')"><span>🏪</span>Sell</div>
+  <div class="b-nav-item special" onclick="openDelivery()">
+    <div class="icon-inner">🛵</div>
+  </div>
+  <div class="b-nav-item" onclick="openModal('cart')"><span>🛒</span>Cart</div>
+  <div class="b-nav-item" onclick="openProfile()"><span>👤</span>Profile</div>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div class="modalback" id="modalBack">
+  <section class="modal" id="mainModal">
+    <div class="modalhead" id="modalHeader">
+      <h2 id="modalTitle">VIP MALL</h2>
+      <button class="close-x-btn" id="closeModal">✕</button>
+    </div>
+    <div id="modalContent"></div>
+  </section>
+</div>
+
 <script>
-let me=null,profile={},items=[],cart=[],cat='All';const $=x=>document.getElementById(x);
-function msg(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
-function err(e){return e.code||e.message||'Error'}
-function tab(t){$('login').classList.toggle('hidden',t!=='login');$('register').classList.toggle('hidden',t!=='register');$('lt').classList.toggle('on',t==='login');$('rt').classList.toggle('on',t==='register')}window.tab=tab;
-async function login(){try{await F.signInWithEmailAndPassword(F.auth,$('le').value.trim(),$('lp').value)}catch(e){msg(err(e))}}window.login=login;
-async function register(){try{let name=$('rn').value.trim(),email=$('re').value.trim(),password=$('rp').value;if(!name||!email||password.length<6)throw Error('Enter name, email and password (6+ characters).');let c=await F.createUserWithEmailAndPassword(F.auth,email,password);await F.updateProfile(c.user,{displayName:name});await F.setDoc(F.doc(F.db,'users',c.user.uid),{uid:c.user.uid,name,email,phone:'',photoURL:'',role:'buyer',createdAt:F.serverTimestamp()});msg('Account created.')}catch(e){msg(err(e))}}window.register=register;
-function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function start(u){me=u;try{let r=F.doc(F.db,'users',u.uid),s=await F.getDoc(r);if(s.exists())profile=s.data();else{profile={uid:u.uid,name:u.displayName||'User',email:u.email||'',role:'buyer',phone:'',photoURL:''};await F.setDoc(r,{...profile,createdAt:F.serverTimestamp()})}$('pname').textContent=profile.name;$('pemail').textContent=u.email;$('ename').value=profile.name||'';$('ephone').value=profile.phone||'';$('ephoto').value=profile.photoURL||'';$('na').classList.toggle('hidden',profile.role!=='admin');$('auth').classList.add('hidden');$('app').classList.remove('hidden');watchProducts();orders();if(profile.role==='admin')admin()}catch(e){msg(err(e));$('auth').classList.add('hidden');$('app').classList.remove('hidden')}}
-async function saveProfile(){try{let name=$('ename').value.trim(),phone=$('ephone').value.trim(),photoURL=$('ephoto').value.trim();if(!name)throw Error('Name required');await F.updateDoc(F.doc(F.db,'users',me.uid),{name,phone,photoURL,updatedAt:F.serverTimestamp()});await F.updateProfile(me,{displayName:name,photoURL:photoURL||null});profile={...profile,name,phone,photoURL};$('pname').textContent=name;msg('Profile saved')}catch(e){msg(err(e))}}window.saveProfile=saveProfile;
-function watchProducts(){F.onSnapshot(F.collection(F.db,'products'),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));render();myListings()})}
-function renderCats(){$('cats').innerHTML=['All','Electronics','Fashion','Home','Beauty','Vehicles','Other'].map(c=>`<button onclick="choose('${c}')" style="${cat===c?'background:var(--accent);color:white':''}">${c}</button>`).join('')}function choose(c){cat=c;renderCats();render()}window.choose=choose;
-function render(){renderCats();let q=($('search')?.value||'').toLowerCase(),a=items.filter(p=>(cat==='All'||p.category===cat)&&(`${p.title||''} ${p.description||''}`).toLowerCase().includes(q));$('products').innerHTML=a.length?a.map(p=>`<div class="product"><div class="pic">${p.imageURL?`<img src="${safe(p.imageURL)}">`:'🛍️'}</div><h3>${safe(p.title)}</h3><div class="muted">${safe(p.category)}</div><p class="price">ETB ${Number(p.price||0).toLocaleString()}</p><button onclick="detail('${p.id}')">View</button> <button class="primary" onclick="addCart('${p.id}')">Add</button></div>`).join(''):'<p class="muted">No products yet.</p>'}
-function detail(id){let p=items.find(x=>x.id===id);if(!p)return;$('mt').textContent=p.title;$('mc').innerHTML=`${p.imageURL?`<img src="${safe(p.imageURL)}" style="width:100%;max-height:230px;object-fit:contain">`:''}<h3>ETB ${Number(p.price).toLocaleString()}</h3><p>${safe(p.description)}</p><button class="primary" onclick="addCart('${p.id}');closeModal()">Add to cart</button>`;$('modal').classList.remove('hidden')}window.detail=detail;
-function closeModal(){$('modal').classList.add('hidden')}window.closeModal=closeModal;
-function addCart(id){let p=items.find(x=>x.id===id);if(!p)return;let x=cart.find(x=>x.id===id);x?x.qty++:cart.push({...p,qty:1});$('cc').textContent=cart.reduce((n,x)=>n+x.qty,0);msg('Added to cart')}window.addCart=addCart;
-function go(page){['home','account','sell','orders','cart','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==page));if(page==='cart')drawCart();if(page==='orders')orders();if(page==='admin')admin();if(page==='sell')myListings();window.scrollTo(0,0)}window.go=go;
-function drawCart(){$('cartlist').innerHTML=cart.length?cart.map(p=>`<p>${safe(p.title)} × ${p.qty} — ETB ${Number(p.price*p.qty).toLocaleString()} <button onclick="removeCart('${p.id}')">Remove</button></p>`).join('')+`<h3>Total ETB ${cart.reduce((n,p)=>n+p.price*p.qty,0).toLocaleString()}</h3><button class="primary" onclick="checkout()">Place order</button><p class="muted">Order request only. No money is collected.</p>`:'Cart is empty.'}
-function removeCart(id){cart=cart.filter(x=>x.id!==id);$('cc').textContent=cart.reduce((n,x)=>n+x.qty,0);drawCart()}window.removeCart=removeCart;
-async function checkout(){try{if(!cart.length)return;await F.addDoc(F.collection(F.db,'orders'),{buyerUid:me.uid,buyerEmail:me.email||'',items:cart.map(p=>({productId:p.id,title:p.title,price:Number(p.price),qty:p.qty,sellerUid:p.sellerUid||''})),total:cart.reduce((n,p)=>n+p.price*p.qty,0),currency:'ETB',status:'pending',createdAt:F.serverTimestamp()});cart=[];$('cc').textContent='0';drawCart();msg('Order submitted')}catch(e){msg(err(e))}}window.checkout=checkout;
-async function addProduct(){try{let title=$('pt').value.trim(),price=Number($('pp').value);if(!title||price<=0)throw Error('Enter product name and valid price');await F.addDoc(F.collection(F.db,'products'),{title,price,category:$('pc').value,imageURL:$('pi').value.trim(),description:$('pd').value.trim(),sellerUid:me.uid,sellerName:profile.name||'',createdAt:F.serverTimestamp()});['pt','pp','pi','pd'].forEach(x=>$(x).value='');msg('Product published')}catch(e){msg(err(e))}}window.addProduct=addProduct;
-function myListings(){if(!$('listings'))return;let a=items.filter(p=>p.sellerUid===me?.uid);$('listings').innerHTML=a.length?a.map(p=>`<p>${safe(p.title)} · ETB ${p.price} <button onclick="delProduct('${p.id}')">Delete</button></p>`).join(''):'No listings yet.'}
-async function delProduct(id){try{await F.deleteDoc(F.doc(F.db,'products',id));msg('Deleted')}catch(e){msg(err(e))}}window.delProduct=delProduct;
-async function orders(){try{let s=await F.getDocs(F.query(F.collection(F.db,'orders'),F.where('buyerUid','==',me.uid))),a=s.docs.map(d=>({id:d.id,...d.data()}));let h=a.length?a.map(o=>`<p>Order ${o.id.slice(0,7)} · ETB ${Number(o.total||0).toLocaleString()} · <b>${safe(o.status)}</b></p>`).join(''):'No orders yet.';$('myorders').innerHTML=h;$('orderlist').innerHTML=h}catch(e){msg(err(e))}}
-async function admin(){if(profile.role!=='admin')return;try{let [u,o,p]=await Promise.all(['users','orders','products'].map(c=>F.getDocs(F.collection(F.db,c))));let os=o.docs.map(d=>({id:d.id,...d.data()}));$('stats').innerHTML=`<div>Users <h2>${u.size}</h2></div><div>Products <h2>${p.size}</h2></div><div>Orders <h2>${o.size}</h2></div><div>Pending <h2>${os.filter(x=>x.status==='pending').length}</h2></div>`;$('adminorders').innerHTML=`<table><tr><th>Order</th><th>Buyer</th><th>Total</th><th>Status</th><th>Update</th></tr>${os.map(x=>`<tr><td>${x.id.slice(0,6)}</td><td>${safe(x.buyerEmail)}</td><td>${x.total}</td><td>${safe(x.status)}</td><td><select onchange="status('${x.id}',this.value)"><option>pending</option><option>processing</option><option>shipped</option><option>completed</option><option>cancelled</option></select></td></tr>`).join('')}</table>`;$('adminusers').innerHTML=`<table><tr><th>Name</th><th>Email</th><th>Role</th></tr>${u.docs.map(d=>{let x=d.data();return `<tr><td>${safe(x.name)}</td><td>${safe(x.email)}</td><td>${safe(x.role)}</td></tr>`}).join('')}</table>`}catch(e){msg(err(e))}}
-async function status(id,s){try{await F.updateDoc(F.doc(F.db,'orders',id),{status:s});msg('Order updated')}catch(e){msg(err(e))}}window.status=status;
-async function logout(){await F.signOut(F.auth);cart=[]}window.logout=logout;
-function theme(){document.body.classList.toggle('dark');localStorage.setItem('vip-theme',document.body.classList.contains('dark')?'dark':'light')}window.theme=theme;if(localStorage.getItem('vip-theme')==='dark')document.body.classList.add('dark');
-window.addEventListener('load',()=>F.onAuthStateChanged(F.auth,u=>{if(u)start(u);else{$('app').classList.add('hidden');$('auth').classList.remove('hidden')}}));
-</script></body></html>
+let currentUser = JSON.parse(localStorage.getItem('vip-user')) || null;
+let users = JSON.parse(localStorage.getItem('vip-users')) || {};
+let products = JSON.parse(localStorage.getItem('vip-products')) || [
+  { id: 1, name: 'Smartphone X Pro', cat: 'Electronics', price: 12500, loc: 'Addis Ababa', desc: 'Brand new 128GB.', img: '', seller: 'SMART Store', phone: '0911223344' },
+  { id: 2, name: 'Fashion Sneakers', cat: 'Fashion', price: 2300, loc: 'Jimma', desc: 'Original leather.', img: '', seller: 'Abebe Store', phone: '0911556677' },
+  { id: 3, name: 'Bicycle', cat: 'Sports', price: 26000, loc: 'መድሃኒያለም', desc: 'Mountain bike.', img: '', seller: 'Bike Shop', phone: '0911889900' }
+];
+let currentFilter = 'All';
+let confirmationResult = null;
+let map;
+
+const $ = id => document.getElementById(id);
+
+function saveData() {
+  localStorage.setItem('vip-products', JSON.stringify(products));
+  localStorage.setItem('vip-users', JSON.stringify(users));
+}
+
+// ==================== GOOGLE MAPS INIT ====================
+function initMap() {
+  // Default location (Addis Ababa)
+  const centerLoc = { lat: 9.0300, lng: 38.7400 }; 
+  
+  map = new google.maps.Map(document.getElementById("map"), {
+    center: centerLoc,
+    zoom: 15,
+    disableDefaultUI: true,
+    gestureHandling: "greedy",
+    styles: [
+      { elementType: "geometry", stylers: [{ color: "#f5f5f5" }] },
+      { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+      { elementType: "labels.text.fill", stylers: [{ color: "#616161" }] },
+      { elementType: "labels.text.stroke", stylers: [{ color: "#f5f5f5" }] },
+      { featureType: "administrative.land_parcel", elementType: "labels.text.fill", stylers: [{ color: "#bdbdbd" }] },
+      { featureType: "poi", elementType: "geometry", stylers: [{ color: "#eeeeee" }] },
+      { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+      { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#e5e5e5" }] },
+      { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#9e9e9e" }] },
+      { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+      { featureType: "road.arterial", elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+      { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#dadada" }] },
+      { featureType: "road.highway", elementType: "labels.text.fill", stylers: [{ color: "#616161" }] },
+      { featureType: "road.local", elementType: "labels.text.fill", stylers: [{ color: "#9e9e9e" }] },
+      { featureType: "transit.line", elementType: "geometry", stylers: [{ color: "#e5e5e5" }] },
+      { featureType: "transit.station", elementType: "geometry", stylers: [{ color: "#eeeeee" }] },
+      { featureType: "water", elementType: "geometry", stylers: [{ color: "#c9c9c9" }] },
+      { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#9e9e9e" }] }
+    ]
+  });
+
+  // Add a marker for current location
+  new google.maps.Marker({
+    position: centerLoc,
+    map: map,
+    icon: {
+      path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
+      scale: 8,
+      fillColor: "#f59e0b",
+      fillOpacity: 1,
+      strokeWeight: 2,
+      strokeColor: "#ffffff"
+    }
+  });
+}
+
+// ==================== DELIVERY APP LOGIC ====================
+function openDelivery() {
+  $('mainApp').style.display = 'none';
+  $('vipDeliveryApp').classList.add('active');
+  switchDeliveryTab('pool', document.querySelectorAll('.d-nav-item')[1]);
+  history.pushState({ page: "delivery" }, "delivery", window.location.href);
+  
+  // Resize map to fit correctly
+  setTimeout(() => { if(map) google.maps.event.trigger(map, "resize"); }, 300);
+}
+
+function closeDelivery() {
+  $('vipDeliveryApp').classList.remove('active');
+  $('mainApp').style.display = 'block';
+  history.pushState({ page: "home" }, "home", window.location.href);
+}
+
+function switchDeliveryTab(tab, navElement) {
+  document.querySelectorAll('.delivery-tab-content').forEach(el => el.style.display = 'none');
+  $('delivery-' + tab).style.display = 'block';
+  document.querySelectorAll('.d-nav-item').forEach(n => n.classList.remove('active'));
+  if(navElement) navElement.classList.add('active');
+}
+
+// ==================== MAIN APP LOGIC ====================
+function openProfile() {
+  $('profilePage').classList.add('active');
+  window.scrollTo(0,0);
+  if (currentUser) {
+    let user = users[currentUser] || { name: 'Bezabh', phone: '0900684074', img: '' };
+    $('userNameDisplay').value = user.name || 'User';
+    const avatar = $('userAvatar');
+    if (user.img) {
+      avatar.innerHTML = `<img src="${user.img}" style="width:100%; height:100%; object-fit:cover;">`;
+    } else {
+      avatar.innerHTML = (user.name || 'U')[0];
+    }
+  }
+  history.pushState({ page: "profile" }, "profile", window.location.href);
+}
+function closeProfile() { $('profilePage').classList.remove('active'); }
+
+function changeProfilePic(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      $('userAvatar').innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover;">`;
+      if(!users[currentUser]) users[currentUser] = { name: 'User', phone: '0900684074' };
+      users[currentUser].img = e.target.result;
+      saveData();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function updateName(newName) {
+  if(!users[currentUser]) users[currentUser] = { name: 'User', phone: '0900684074' };
+  users[currentUser].name = newName;
+  saveData();
+}
+
+// ==================== BACK BUTTON FIX ====================
+history.pushState({ page: "home" }, "home", window.location.href);
+window.addEventListener('popstate', function(event) {
+  if ($('modalBack').classList.contains('show')) {
+    closeModal();
+    history.pushState({ page: "home" }, "home", window.location.href);
+    return;
+  }
+  if ($('profilePage').classList.contains('active')) {
+    closeProfile();
+    history.pushState({ page: "home" }, "home", window.location.href);
+    return;
+  }
+  if ($('authScreen').classList.contains('active')) {
+    $('authScreen').classList.remove('active');
+    history.pushState({ page: "home" }, "home", window.location.href);
+    return;
+  }
+  if ($('vipDeliveryApp').classList.contains('active')) {
+    closeDelivery();
+    return;
+  }
+  history.back();
+});
+
+// ==================== AUTH FUNCTIONS ====================
+function openAuthModal() {
+  $('authScreen').classList.add('active');
+  history.pushState({ page: "auth" }, "auth", window.location.href);
+}
+
+function togglePass(id, icon) {
+  const input = document.getElementById(id);
+  if (input.type === "password") { input.type = "text"; icon.innerText = "🙈"; }
+  else { input.type = "password"; icon.innerText = "👁️"; }
+}
+
+function toggleAuthView(view) {
+  $('authError').innerText = '';
+  if(view === 'signup') { $('loginView').style.display = 'none'; $('signupView').style.display = 'block'; }
+  else { $('signupView').style.display = 'none'; $('loginView').style.display = 'block'; }
+}
+
+function switchAuthTab(type) {
+  document.querySelectorAll('#loginTabs button').forEach(b => b.classList.remove('active'));
+  if (type === 'email') {
+    document.querySelectorAll('#loginTabs button')[0].classList.add('active');
+    $('emailLoginForm').style.display = 'block'; $('phoneLoginForm').style.display = 'none';
+  } else {
+    document.querySelectorAll('#loginTabs button')[1].classList.add('active');
+    $('emailLoginForm').style.display = 'none'; $('phoneLoginForm').style.display = 'block';
+  }
+}
+
+function moveFocus(current, index) {
+  if (current.value.length === 1 && index < 6) {
+    const next = document.querySelectorAll('.otp-input')[index];
+    if (next) next.focus();
+  }
+}
+
+async function doEmailLogin() {
+  const email = $('loginEmail').value.trim(); const pass = $('loginPassword').value;
+  if (!email || !pass) { $('authError').innerText = 'Fill all fields!'; return; }
+  try { await window.fbSignIn(window.auth, email, pass); loginSuccess(email); } 
+  catch(e) { $('authError').innerText = e.message.replace('Firebase: ', ''); }
+}
+
+async function doSignup() {
+  const name = $('signupName').value.trim(); const email = $('signupEmail').value.trim();
+  const pass = $('signupPassword').value; const phone = $('signupPhone').value.trim();
+  if (!name || !email || !pass || !phone) { $('authError').innerText = 'Fill all fields!'; return; }
+  try {
+    await window.fbCreateUser(window.auth, email, pass);
+    users[email] = { name, phone, balance: 0, img: '' }; saveData(); loginSuccess(email);
+  } catch(e) { $('authError').innerText = e.message.replace('Firebase: ', ''); }
+}
+
+async function doPhoneLogin() {
+  const phone = $('loginPhone').value.trim();
+  if (!phone) { $('authError').innerText = 'Enter phone number!'; return; }
+  $('authError').innerText = 'Sending SMS...'; $('recaptcha-container').style.display = 'block';
+  try {
+    if (!window.recaptchaVerifier) window.recaptchaVerifier = new window.fbRecaptcha(window.auth, 'recaptcha-container', { size: 'invisible' });
+    confirmationResult = await window.fbPhoneSignIn(window.auth, phone, window.recaptchaVerifier);
+    $('authError').innerText = ''; $('otpInputDiv').style.display = 'block'; $('sendSmsBtn').innerText = 'Resend Code';
+  } catch(e) { $('authError').innerText = e.message.replace('Firebase: ', ''); $('recaptcha-container').style.display = 'none'; }
+}
+
+async function verifyPhoneCode() {
+  let code = '';
+  document.querySelectorAll('.otp-input').forEach(input => code += input.value);
+  if (code.length < 6) { $('authError').innerText = 'Enter full 6-digit code'; return; }
+  
+  try {
+    const result = await confirmationResult.confirm(code);
+    loginSuccess(result.user.phoneNumber);
+  } catch(e) { $('authError').innerText = 'Invalid code!'; }
+}
+
+function loginSuccess(identifier) {
+  currentUser = identifier;
+  localStorage.setItem('vip-user', JSON.stringify(currentUser));
+  if (!users[identifier]) users[identifier] = { name: identifier.split('@')[0] || 'User', phone: identifier, balance: 0, img: '' };
+  saveData(); $('authScreen').classList.remove('active'); openProfile();
+}
+
+function doLogout() {
+  window.fbSignOut(window.auth).catch(()=>{});
+  currentUser = null; localStorage.removeItem('vip-user'); closeModal(); closeProfile();
+}
+
+// ==================== UI FUNCTIONS ====================
+function renderProducts() {
+  const q = $('search').value.toLowerCase(); const grid = $('products'); grid.innerHTML = ''; let count = 0;
+  products.filter(p => (currentFilter === 'All' || p.cat === currentFilter) && p.name.toLowerCase().includes(q)).forEach(p => {
+    count++;
+    const card = document.createElement('article');
+    card.className = 'product'; card.onclick = () => openProductDetail(p.id);
+    card.innerHTML = `
+      <div class="photo">${p.img ? `<img src="${p.img}">` : `📦`}<span class="tag">NEW</span></div>
+      <div class="pbody"><h3>${p.name}</h3><div class="price">${p.price.toLocaleString()} ETB</div><div class="meta">📍 ${p.loc}</div></div>
+    `;
+    grid.appendChild(card);
+  });
+  $('count').innerText = count + ' items';
+}
+
+function openProductDetail(id) {
+  const p = products.find(x => x.id === id); if (!p) return;
+  $('modalHeader').style.display = 'flex';
+  $('modalTitle').innerText = 'Product Details';
+  $('modalContent').innerHTML = `
+    <div style="background:var(--card-bg); border-radius:16px; overflow:hidden; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+      <div style="height:250px; background:var(--bg); display:flex; align-items: center; justify-content:center;">
+        ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:contain;">` : '<span style="font-size:80px">📦</span>'}
+      </div>
+      <div style="padding:16px;">
+        <h2 style="margin:0 0 8px; font-size:20px; font-weight:900; color:var(--text);">${p.name}</h2>
+        <div style="font-size:24px; font-weight:900; color:var(--text);">Br ${p.price.toLocaleString()}</div>
+      </div>
+    </div>
+    <button class="neu-btn" onclick="alert('Added to Cart!')">Add to Cart</button>
+  `;
+  $('modalBack').classList.add('show');
+}
+
+function openModal(type) {
+  $('modalHeader').style.display = 'flex';
+
+  if (type === 'sell') {
+    if (!currentUser) { closeModal(); openAuthModal(); return; }
+    $('modalTitle').innerText = 'Sell New Item';
+    $('modalContent').innerHTML = `
+      <div class="field"><input id="sellName" class="neu-input" placeholder="Product Name / የምርት ስም"></div>
+      <div class="field"><input id="sellPrice" type="number" class="neu-input" placeholder="Price (ETB) / ዋጋ በብር"></div>
+      <div class="field"><input id="sellLoc" class="neu-input" placeholder="Location / አድራሻ"></div>
+      <div class="field"><textarea id="sellDesc" class="neu-input" placeholder="Description / ማብራሪያ" rows="3"></textarea></div>
+      <div class="field"><input type="file" id="sellImg" accept="image/*" class="neu-input" style="padding:12px;"></div>
+      <div class="field"><input type="url" id="sellVideo" class="neu-input" placeholder="Video Link (YouTube) / የቪዲዮ ሊንክ"></div>
+      <button class="neu-btn" onclick="publishProduct()">Publish Item / ምርቱን አስገባ</button>
+    `;
+    $('modalBack').classList.add('show');
+  }
+  else if (type === 'cart') {
+    $('modalTitle').innerText = 'My Cart';
+    $('modalContent').innerHTML = `<div style="text-align:center; padding:40px 20px;"><div style="font-size:60px; margin-bottom:16px;">🛒</div><h3>Your cart is empty</h3></div>`;
+    $('modalBack').classList.add('show');
+  }
+}
+
+function closeModal() { $('modalBack').classList.remove('show'); }
+
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem('vip-theme', isDark ? 'dark' : 'light');
+}
+
+function publishProduct() {
+  const name = $('sellName').value.trim();
+  const price = Number($('sellPrice').value);
+  const loc = $('sellLoc').value.trim() || 'Addis Ababa';
+  const desc = $('sellDesc').value.trim() || 'No description';
+  const video = $('sellVideo').value.trim() || '';
+  const imgFile = $('sellImg').files[0];
+
+  if (!name || !price) { alert('Name & Price required!'); return; }
+
+  const saveProduct = (imgData) => {
+    products.unshift({ id: Date.now(), name, cat: 'Other', price, loc, desc, img: imgData, video: video, seller: currentUser, phone: users[currentUser]?.phone || '0900684074' });
+    saveData(); closeModal(); renderProducts(); alert('✅ Item published!');
+  };
+
+  if (imgFile) {
+    const reader = new FileReader();
+    reader.onload = (e) => saveProduct(e.target.result);
+    reader.readAsDataURL(imgFile);
+  } else {
+    saveProduct('');
+  }
+}
+
+// Events
+$('search').addEventListener('input', renderProducts);
+document.querySelectorAll('.cat-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active'); currentFilter = item.dataset.filter; renderProducts();
+  });
+});
+
+$('closeModal').onclick = function() { closeModal(); history.back(); };
+$('modalBack').onclick = function(e) { if (e.target === $('modalBack')) { closeModal(); history.back(); } };
+
+// Init
+if (localStorage.getItem('vip-theme') === 'dark') document.body.classList.add('dark-mode');
+renderProducts();
+</script>
+</body></html>
